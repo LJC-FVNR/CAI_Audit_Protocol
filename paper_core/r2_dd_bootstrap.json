@@ -1,0 +1,99 @@
+{
+  "analysis_source": "operationalization audit bootstrap",
+  "description": "Token-type x operationalization audit. I = (mb_H3_ws - mb_H3_content) - (rs_H1_ws - rs_H1_content), where mb_H3 is the hypothesized artifact cell and rs_H1 is the calibration cell. Significant I>0 separates the whitespace mean-blend artifact from the content mild-resample residual.",
+  "metric": "Audit interaction I (per-sequence bootstrap, one-sided p)",
+  "bootstrap_resamples": 10000,
+  "p_value_format_rule": "Report p < 1e-4 when zero bootstrap samples are <= 0; never use zero-valued decimal p formatting.",
+  "by_model": {
+    "Qwen/Qwen2.5-7B-Instruct": {
+      "I": 0.5193,
+      "ci": [
+        0.4705,
+        0.5621
+      ],
+      "p_display": "<1e-4",
+      "p_bootstrap_extreme_count": 0,
+      "sig": true,
+      "cells": {
+        "mb_H3_ws": 0.5066,
+        "mb_H3_content": -0.0074,
+        "rs_H1_ws": 0.002,
+        "rs_H1_content": 0.0072
+      },
+      "n_R": 200,
+      "n_N": 200
+    },
+    "google/gemma-2-2b-it": {
+      "I": 0.685,
+      "ci": [
+        0.6534,
+        0.7192
+      ],
+      "p_display": "<1e-4",
+      "p_bootstrap_extreme_count": 0,
+      "sig": true,
+      "cells": {
+        "mb_H3_ws": 0.682,
+        "mb_H3_content": -0.0022,
+        "rs_H1_ws": 0.0087,
+        "rs_H1_content": 0.0094
+      },
+      "n_R": 200,
+      "n_N": 200
+    },
+    "meta-llama/Llama-3.2-3B-Instruct": {
+      "I": 0.8133,
+      "ci": [
+        0.7811,
+        0.8436
+      ],
+      "p_display": "<1e-4",
+      "p_bootstrap_extreme_count": 0,
+      "sig": true,
+      "cells": {
+        "mb_H3_ws": 0.7954,
+        "mb_H3_content": -0.0072,
+        "rs_H1_ws": -0.0005,
+        "rs_H1_content": 0.0102
+      },
+      "n_R": 200,
+      "n_N": 200
+    },
+    "google/gemma-2-9b-it": {
+      "I": 0.6034,
+      "ci": [
+        0.5729,
+        0.6325
+      ],
+      "p_display": "<1e-4",
+      "p_bootstrap_extreme_count": 0,
+      "sig": true,
+      "cells": {
+        "mb_H3_ws": 0.6015,
+        "mb_H3_content": -0.0019,
+        "rs_H1_ws": 0.0093,
+        "rs_H1_content": 0.0093
+      },
+      "n_R": 200,
+      "n_N": 200
+    },
+    "NousResearch/Hermes-3-Llama-3.1-8B": {
+      "I": 0.7968,
+      "ci": [
+        0.7597,
+        0.8312
+      ],
+      "p_display": "<1e-4",
+      "p_bootstrap_extreme_count": 0,
+      "sig": true,
+      "cells": {
+        "mb_H3_ws": 0.7879,
+        "mb_H3_content": -0.0069,
+        "rs_H1_ws": 0.0069,
+        "rs_H1_content": 0.0089
+      },
+      "n_R": 200,
+      "n_N": 200
+    }
+  }
+}

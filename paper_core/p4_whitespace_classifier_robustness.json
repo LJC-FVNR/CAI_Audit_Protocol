@@ -1,0 +1,631 @@
+{
+  "analysis_source": "CPU tokenizer-only robustness pass; no model interventions.",
+  "description": "Fine-grained whitespace subtype and classifier policy checks for GSM8K/Wikitext and Code/Wikitext using the canonical target-position convention at H3.",
+  "classifier_policy": {
+    "canonical_categories": [
+      "whitespace",
+      "number",
+      "punctuation",
+      "function_word",
+      "content_word"
+    ],
+    "leading_space_behavior": "The canonical classifier strips decoded token text before assigning number, punctuation, function-word, or content-word labels. Tokens such as leading-space content words are therefore counted as content/function/etc., not as whitespace. Only tokens whose decoded text is entirely whitespace are counted as whitespace.",
+    "whitespace_subtypes": {
+      "plain_space": "decoded token is exactly one space",
+      "newline": "decoded token contains newline but no indentation run",
+      "multiple_space_or_indentation": "decoded token contains multiple spaces or newline followed by spaces",
+      "tab_cr_other": "tab, carriage return, other whitespace, or rare residual whitespace form"
+    }
+  },
+  "rows": {
+    "GSM8K_vs_Wikitext": {
+      "Qwen2.5-7B-Instruct": {
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "tokenizer_family": "Qwen",
+        "horizon": 3,
+        "n_seqs_R": 200,
+        "n_seqs_N": 200,
+        "R": {
+          "total_targets": 26438,
+          "type_counts": {
+            "function_word": 6307,
+            "content_word": 9837,
+            "whitespace": 2312,
+            "number": 5713,
+            "punctuation": 2269
+          },
+          "whitespace_targets": 2312,
+          "whitespace_rate": 0.08745,
+          "whitespace_subtype_counts": {
+            "plain_space": 2312
+          },
+          "whitespace_subtype_rates_within_ws": {
+            "plain_space": 1.0,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "whitespace_subtype_rates_all_targets": {
+            "plain_space": 0.0874,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "leading_space_nonwhitespace_counts": {
+            "function_word": 6264,
+            "content_word": 8878,
+            "punctuation": 256
+          },
+          "leading_space_content_rate_among_content": 0.90251,
+          "leading_space_nonwhitespace_rate_all_targets": 0.58242
+        },
+        "N": {
+          "total_targets": 28771,
+          "type_counts": {
+            "function_word": 8090,
+            "content_word": 13920,
+            "whitespace": 765,
+            "number": 2107,
+            "punctuation": 3889
+          },
+          "whitespace_targets": 765,
+          "whitespace_rate": 0.02659,
+          "whitespace_subtype_counts": {
+            "plain_space": 765
+          },
+          "whitespace_subtype_rates_within_ws": {
+            "plain_space": 1.0,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "whitespace_subtype_rates_all_targets": {
+            "plain_space": 0.0266,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "leading_space_nonwhitespace_counts": {
+            "function_word": 7965,
+            "content_word": 11662,
+            "punctuation": 3363
+          },
+          "leading_space_content_rate_among_content": 0.83779,
+          "leading_space_nonwhitespace_rate_all_targets": 0.79907
+        }
+      },
+      "Llama-3.2-3B-Instruct": {
+        "model": "meta-llama/Llama-3.2-3B-Instruct",
+        "tokenizer_family": "Llama",
+        "horizon": 3,
+        "n_seqs_R": 200,
+        "n_seqs_N": 200,
+        "R": {
+          "total_targets": 25188,
+          "type_counts": {
+            "content_word": 10195,
+            "whitespace": 2388,
+            "number": 3488,
+            "function_word": 6684,
+            "punctuation": 2433
+          },
+          "whitespace_targets": 2388,
+          "whitespace_rate": 0.09481,
+          "whitespace_subtype_counts": {
+            "plain_space": 2388
+          },
+          "whitespace_subtype_rates_within_ws": {
+            "plain_space": 1.0,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "whitespace_subtype_rates_all_targets": {
+            "plain_space": 0.0948,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "leading_space_nonwhitespace_counts": {
+            "content_word": 9114,
+            "function_word": 6636,
+            "punctuation": 263
+          },
+          "leading_space_content_rate_among_content": 0.89397,
+          "leading_space_nonwhitespace_rate_all_targets": 0.63574
+        },
+        "N": {
+          "total_targets": 26955,
+          "type_counts": {
+            "function_word": 7792,
+            "content_word": 13489,
+            "punctuation": 3845,
+            "whitespace": 768,
+            "number": 1061
+          },
+          "whitespace_targets": 768,
+          "whitespace_rate": 0.02849,
+          "whitespace_subtype_counts": {
+            "plain_space": 768
+          },
+          "whitespace_subtype_rates_within_ws": {
+            "plain_space": 1.0,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "whitespace_subtype_rates_all_targets": {
+            "plain_space": 0.0285,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "leading_space_nonwhitespace_counts": {
+            "function_word": 7680,
+            "content_word": 11382,
+            "punctuation": 3302
+          },
+          "leading_space_content_rate_among_content": 0.8438,
+          "leading_space_nonwhitespace_rate_all_targets": 0.82968
+        }
+      },
+      "gemma-2-2b-it": {
+        "model": "google/gemma-2-2b-it",
+        "tokenizer_family": "Gemma",
+        "horizon": 3,
+        "n_seqs_R": 200,
+        "n_seqs_N": 200,
+        "R": {
+          "total_targets": 27147,
+          "type_counts": {
+            "whitespace": 2286,
+            "number": 6177,
+            "content_word": 9689,
+            "punctuation": 2551,
+            "function_word": 6444
+          },
+          "whitespace_targets": 2286,
+          "whitespace_rate": 0.08421,
+          "whitespace_subtype_counts": {
+            "plain_space": 2286
+          },
+          "whitespace_subtype_rates_within_ws": {
+            "plain_space": 1.0,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "whitespace_subtype_rates_all_targets": {
+            "plain_space": 0.0842,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "leading_space_nonwhitespace_counts": {
+            "content_word": 9005,
+            "function_word": 6397,
+            "punctuation": 219
+          },
+          "leading_space_content_rate_among_content": 0.9294,
+          "leading_space_nonwhitespace_rate_all_targets": 0.57542
+        },
+        "N": {
+          "total_targets": 28291,
+          "type_counts": {
+            "function_word": 8184,
+            "content_word": 13373,
+            "whitespace": 780,
+            "number": 2169,
+            "punctuation": 3785
+          },
+          "whitespace_targets": 780,
+          "whitespace_rate": 0.02757,
+          "whitespace_subtype_counts": {
+            "plain_space": 780
+          },
+          "whitespace_subtype_rates_within_ws": {
+            "plain_space": 1.0,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "whitespace_subtype_rates_all_targets": {
+            "plain_space": 0.0276,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "leading_space_nonwhitespace_counts": {
+            "function_word": 8120,
+            "content_word": 12005,
+            "punctuation": 3424
+          },
+          "leading_space_content_rate_among_content": 0.8977,
+          "leading_space_nonwhitespace_rate_all_targets": 0.83238
+        }
+      }
+    },
+    "code_vs_Wikitext": {
+      "Qwen2.5-7B-Instruct": {
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "tokenizer_family": "Qwen",
+        "horizon": 3,
+        "n_seqs_R": 200,
+        "n_seqs_N": 200,
+        "R": {
+          "total_targets": 22945,
+          "type_counts": {
+            "content_word": 12046,
+            "punctuation": 4958,
+            "whitespace": 2987,
+            "function_word": 2457,
+            "number": 497
+          },
+          "whitespace_targets": 2987,
+          "whitespace_rate": 0.13018,
+          "whitespace_subtype_counts": {
+            "multiple_space_or_indentation": 2348,
+            "plain_space": 147,
+            "newline": 471,
+            "tab_cr_other": 21
+          },
+          "whitespace_subtype_rates_within_ws": {
+            "plain_space": 0.0492,
+            "newline": 0.1577,
+            "multiple_space_or_indentation": 0.7861,
+            "tab_cr_other": 0.007
+          },
+          "whitespace_subtype_rates_all_targets": {
+            "plain_space": 0.0064,
+            "newline": 0.0205,
+            "multiple_space_or_indentation": 0.1023,
+            "tab_cr_other": 0.0009
+          },
+          "leading_space_nonwhitespace_counts": {
+            "content_word": 6014,
+            "punctuation": 1336,
+            "function_word": 2349
+          },
+          "leading_space_content_rate_among_content": 0.49925,
+          "leading_space_nonwhitespace_rate_all_targets": 0.42271
+        },
+        "N": {
+          "total_targets": 25891,
+          "type_counts": {
+            "content_word": 12435,
+            "punctuation": 3556,
+            "function_word": 7207,
+            "whitespace": 713,
+            "number": 1980
+          },
+          "whitespace_targets": 713,
+          "whitespace_rate": 0.02754,
+          "whitespace_subtype_counts": {
+            "plain_space": 713
+          },
+          "whitespace_subtype_rates_within_ws": {
+            "plain_space": 1.0,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "whitespace_subtype_rates_all_targets": {
+            "plain_space": 0.0275,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "leading_space_nonwhitespace_counts": {
+            "content_word": 10511,
+            "punctuation": 3061,
+            "function_word": 7102
+          },
+          "leading_space_content_rate_among_content": 0.84528,
+          "leading_space_nonwhitespace_rate_all_targets": 0.7985
+        }
+      },
+      "Llama-3.2-3B-Instruct": {
+        "model": "meta-llama/Llama-3.2-3B-Instruct",
+        "tokenizer_family": "Llama",
+        "horizon": 3,
+        "n_seqs_R": 200,
+        "n_seqs_N": 200,
+        "R": {
+          "total_targets": 22666,
+          "type_counts": {
+            "content_word": 11975,
+            "punctuation": 4944,
+            "whitespace": 2960,
+            "function_word": 2416,
+            "number": 371
+          },
+          "whitespace_targets": 2960,
+          "whitespace_rate": 0.13059,
+          "whitespace_subtype_counts": {
+            "multiple_space_or_indentation": 2327,
+            "plain_space": 146,
+            "newline": 466,
+            "tab_cr_other": 21
+          },
+          "whitespace_subtype_rates_within_ws": {
+            "plain_space": 0.0493,
+            "newline": 0.1574,
+            "multiple_space_or_indentation": 0.7861,
+            "tab_cr_other": 0.0071
+          },
+          "whitespace_subtype_rates_all_targets": {
+            "plain_space": 0.0064,
+            "newline": 0.0206,
+            "multiple_space_or_indentation": 0.1027,
+            "tab_cr_other": 0.0009
+          },
+          "leading_space_nonwhitespace_counts": {
+            "content_word": 5957,
+            "punctuation": 1333,
+            "function_word": 2309
+          },
+          "leading_space_content_rate_among_content": 0.49745,
+          "leading_space_nonwhitespace_rate_all_targets": 0.4235
+        },
+        "N": {
+          "total_targets": 25417,
+          "type_counts": {
+            "content_word": 12678,
+            "punctuation": 3643,
+            "function_word": 7359,
+            "whitespace": 728,
+            "number": 1009
+          },
+          "whitespace_targets": 728,
+          "whitespace_rate": 0.02864,
+          "whitespace_subtype_counts": {
+            "plain_space": 728
+          },
+          "whitespace_subtype_rates_within_ws": {
+            "plain_space": 1.0,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "whitespace_subtype_rates_all_targets": {
+            "plain_space": 0.0286,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "leading_space_nonwhitespace_counts": {
+            "content_word": 10751,
+            "punctuation": 3123,
+            "function_word": 7252
+          },
+          "leading_space_content_rate_among_content": 0.848,
+          "leading_space_nonwhitespace_rate_all_targets": 0.83118
+        }
+      },
+      "gemma-2-2b-it": {
+        "model": "google/gemma-2-2b-it",
+        "tokenizer_family": "Gemma",
+        "horizon": 3,
+        "n_seqs_R": 200,
+        "n_seqs_N": 200,
+        "R": {
+          "total_targets": 25890,
+          "type_counts": {
+            "punctuation": 7492,
+            "content_word": 11045,
+            "whitespace": 4540,
+            "function_word": 2375,
+            "number": 438
+          },
+          "whitespace_targets": 4540,
+          "whitespace_rate": 0.17536,
+          "whitespace_subtype_counts": {
+            "newline": 2195,
+            "multiple_space_or_indentation": 2223,
+            "plain_space": 89,
+            "tab_cr_other": 33
+          },
+          "whitespace_subtype_rates_within_ws": {
+            "plain_space": 0.0196,
+            "newline": 0.4835,
+            "multiple_space_or_indentation": 0.4896,
+            "tab_cr_other": 0.0073
+          },
+          "whitespace_subtype_rates_all_targets": {
+            "plain_space": 0.0034,
+            "newline": 0.0848,
+            "multiple_space_or_indentation": 0.0859,
+            "tab_cr_other": 0.0013
+          },
+          "leading_space_nonwhitespace_counts": {
+            "content_word": 4379,
+            "function_word": 1819,
+            "punctuation": 570
+          },
+          "leading_space_content_rate_among_content": 0.39647,
+          "leading_space_nonwhitespace_rate_all_targets": 0.26141
+        },
+        "N": {
+          "total_targets": 26603,
+          "type_counts": {
+            "function_word": 7644,
+            "content_word": 12531,
+            "whitespace": 747,
+            "number": 2069,
+            "punctuation": 3612
+          },
+          "whitespace_targets": 747,
+          "whitespace_rate": 0.02808,
+          "whitespace_subtype_counts": {
+            "plain_space": 747
+          },
+          "whitespace_subtype_rates_within_ws": {
+            "plain_space": 1.0,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "whitespace_subtype_rates_all_targets": {
+            "plain_space": 0.0281,
+            "newline": 0.0,
+            "multiple_space_or_indentation": 0.0,
+            "tab_cr_other": 0.0
+          },
+          "leading_space_nonwhitespace_counts": {
+            "function_word": 7589,
+            "content_word": 11288,
+            "punctuation": 3242
+          },
+          "leading_space_content_rate_among_content": 0.90081,
+          "leading_space_nonwhitespace_rate_all_targets": 0.83145
+        }
+      }
+    }
+  },
+  "pair_domain_summary_mean_over_models": {
+    "GSM8K_vs_Wikitext": {
+      "R": {
+        "mean_whitespace_rate": 0.08882,
+        "mean_leading_space_content_rate_among_content": 0.90863,
+        "mean_whitespace_subtype_rates_within_ws": {
+          "plain_space": 1.0,
+          "newline": 0.0,
+          "multiple_space_or_indentation": 0.0,
+          "tab_cr_other": 0.0
+        },
+        "mean_whitespace_subtype_rates_all_targets": {
+          "plain_space": 0.0888,
+          "newline": 0.0,
+          "multiple_space_or_indentation": 0.0,
+          "tab_cr_other": 0.0
+        }
+      },
+      "N": {
+        "mean_whitespace_rate": 0.02755,
+        "mean_leading_space_content_rate_among_content": 0.85976,
+        "mean_whitespace_subtype_rates_within_ws": {
+          "plain_space": 1.0,
+          "newline": 0.0,
+          "multiple_space_or_indentation": 0.0,
+          "tab_cr_other": 0.0
+        },
+        "mean_whitespace_subtype_rates_all_targets": {
+          "plain_space": 0.02757,
+          "newline": 0.0,
+          "multiple_space_or_indentation": 0.0,
+          "tab_cr_other": 0.0
+        }
+      }
+    },
+    "code_vs_Wikitext": {
+      "R": {
+        "mean_whitespace_rate": 0.14538,
+        "mean_leading_space_content_rate_among_content": 0.46439,
+        "mean_whitespace_subtype_rates_within_ws": {
+          "plain_space": 0.03937,
+          "newline": 0.2662,
+          "multiple_space_or_indentation": 0.68727,
+          "tab_cr_other": 0.00713
+        },
+        "mean_whitespace_subtype_rates_all_targets": {
+          "plain_space": 0.0054,
+          "newline": 0.04197,
+          "multiple_space_or_indentation": 0.09697,
+          "tab_cr_other": 0.00103
+        }
+      },
+      "N": {
+        "mean_whitespace_rate": 0.02809,
+        "mean_leading_space_content_rate_among_content": 0.8647,
+        "mean_whitespace_subtype_rates_within_ws": {
+          "plain_space": 1.0,
+          "newline": 0.0,
+          "multiple_space_or_indentation": 0.0,
+          "tab_cr_other": 0.0
+        },
+        "mean_whitespace_subtype_rates_all_targets": {
+          "plain_space": 0.02807,
+          "newline": 0.0,
+          "multiple_space_or_indentation": 0.0,
+          "tab_cr_other": 0.0
+        }
+      }
+    }
+  },
+  "vocab_inventory": {
+    "Qwen2.5-7B-Instruct": {
+      "vocab_size": 151643,
+      "type_counts": {
+        "punctuation": 4106,
+        "content_word": 146438,
+        "number": 28,
+        "function_word": 630,
+        "whitespace": 441
+      },
+      "whitespace_subtype_counts": {
+        "tab_cr_other": 255,
+        "newline": 21,
+        "plain_space": 1,
+        "multiple_space_or_indentation": 164
+      },
+      "leading_space_nonwhitespace_counts": {
+        "content_word": 52484,
+        "function_word": 363,
+        "punctuation": 1121
+      },
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "tokenizer_family": "Qwen"
+    },
+    "Llama-3.2-3B-Instruct": {
+      "vocab_size": 128000,
+      "type_counts": {
+        "punctuation": 4136,
+        "content_word": 121495,
+        "number": 1206,
+        "function_word": 633,
+        "whitespace": 530
+      },
+      "whitespace_subtype_counts": {
+        "tab_cr_other": 340,
+        "newline": 25,
+        "plain_space": 1,
+        "multiple_space_or_indentation": 164
+      },
+      "leading_space_nonwhitespace_counts": {
+        "content_word": 57245,
+        "function_word": 363,
+        "punctuation": 1179
+      },
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "tokenizer_family": "Llama"
+    },
+    "gemma-2-2b-it": {
+      "vocab_size": 256000,
+      "type_counts": {
+        "content_word": 251173,
+        "whitespace": 152,
+        "punctuation": 3658,
+        "number": 397,
+        "function_word": 620
+      },
+      "whitespace_subtype_counts": {
+        "newline": 32,
+        "multiple_space_or_indentation": 30,
+        "tab_cr_other": 88,
+        "plain_space": 2
+      },
+      "leading_space_nonwhitespace_counts": {
+        "content_word": 124033,
+        "function_word": 314,
+        "punctuation": 826,
+        "number": 47
+      },
+      "model": "google/gemma-2-2b-it",
+      "tokenizer_family": "Gemma"
+    }
+  },
+  "interpretation": {
+    "central_claim": "The coarse classifier is sufficient for the main whitespace-accounting claim because the H3 artifact is separated by all-whitespace targets versus non-whitespace targets.",
+    "scope_boundary": "Whitespace subtype distributions clarify function: prose pairs are mostly plain-space targets, while code includes more structural newline/indentation whitespace. The artifact claim should therefore be worded as target-token composition interacting with tokenization and domain formatting, not as an undifferentiated tokenizer-only effect."
+  }
+}

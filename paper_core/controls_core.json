@@ -1,0 +1,9 @@
+{
+  "analysis_source": "controls",
+  "description": "Controls: (i) easy/hard control — no reasoning-demand gradient between easy and hard GSM8K splits (both splits pass the same way, so demand is not the driver); (ii) shuffled-rationale control — shuffled-rationale null (reasoning structure destroyed, signal disappears for content tokens); (iii) operator sanity check — sanity null confirming the mild-resample operator's late-band control.",
+  "easy/hard control_easy_vs_hard_H3_top1": "3/3 PASS easy; 3/3 PASS hard",
+  "shuffled-rationale control_shuffled_rationale_H3_top1": "0/3 PASS",
+  "shuffled-rationale control_shuffled_rationale_H3_logprob": "0/3 PASS",
+  "shuffled-rationale control_interpretation": "Shuffled-rationale ablation shows 0/3 PASS at H3 top-1, i.e. no signal without intact reasoning structure — a null for the content claim.",
+  "easy/hard control_interpretation": "Easy and hard GSM8K splits produce the same H3 top-1 PASS rate, so the observed effect is not simply a reasoning-difficulty gradient."
+}

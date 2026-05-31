@@ -1,0 +1,9 @@
+{
+  "analysis_source": "base-checkpoint control",
+  "description": "Robustness: base-checkpoint control — base-checkpoint reproduction of H3 top-1 PASS in 3/3 tested base models (OLMo-2-7B, Qwen2.5-7B, gemma-2-2b), ruling out instruction-tuning as the confound.",
+  "base-checkpoint control_base_checkpoint_H3_top1": {
+    "OLMo-2-1124-7B": true,
+    "Qwen2.5-7B": true,
+    "gemma-2-2b": true
+  }
+}

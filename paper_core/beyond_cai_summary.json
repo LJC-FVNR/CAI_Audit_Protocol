@@ -1,0 +1,25 @@
+{
+  "b1_models": [
+    "Llama-3.2-3B-Instruct",
+    "Qwen2.5-7B-Instruct",
+    "gemma-2-2b-it"
+  ],
+  "b2_models": [
+    "Llama-3.2-3B-Instruct",
+    "Qwen2.5-7B-Instruct",
+    "gemma-2-2b-it"
+  ],
+  "b4_models": [
+    "Llama-3.2-3B-Instruct",
+    "Qwen2.5-7B-Instruct",
+    "gemma-2-2b-it"
+  ],
+  "b3_available": true,
+  "b5_available": true,
+  "gate_status": {
+    "G1_logprob_cai_target_type_3_primary": true,
+    "G2_non_cai_lens_3_primary": true,
+    "G3_independent_intervention_target_type_uncertainty": true,
+    "G4_extra_domain_pair_boundary_or_prediction": true
+  }
+}

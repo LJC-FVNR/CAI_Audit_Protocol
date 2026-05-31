@@ -1,0 +1,129 @@
+{
+  "analysis_source": "Supplemental scope checks derived from released target-type and content-effect artifacts.",
+  "description": "Supplemental scope checks: operator x horizon x target-type grid, a non-CAI logit-lens decomposition example, and an H3 aggregate logprob boundary check.",
+  "operator_horizon_target_grid": {
+    "domain_pair": "GSM8K_vs_Wikitext",
+    "metric": "top-1 CAI",
+    "notes": "Mean-blend cells come from results/raw/h3_target_type_decomposition/*_results.json target-type decomposition_token_decomposition. Mild-resample cells come from results/raw/h1_content_effect/*_y2_effect_size.json mild_resampling_cai. Sample sizes differ by source export, so this is a scope-check grid rather than a new joint bootstrap.",
+    "rows": [
+      {
+        "model": "Qwen2.5-7B-Instruct",
+        "operator": "mean-blend",
+        "H1_ws": -0.149,
+        "H1_content": -0.093,
+        "H3_ws": 0.518,
+        "H3_content": -0.008
+      },
+      {
+        "model": "Qwen2.5-7B-Instruct",
+        "operator": "mild-resample",
+        "H1_ws": -0.001,
+        "H1_content": 0.011,
+        "H3_ws": -0.013,
+        "H3_content": -0.001
+      },
+      {
+        "model": "Llama-3.2-3B-Instruct",
+        "operator": "mean-blend",
+        "H1_ws": 0.208,
+        "H1_content": -0.206,
+        "H3_ws": 0.821,
+        "H3_content": -0.008
+      },
+      {
+        "model": "Llama-3.2-3B-Instruct",
+        "operator": "mild-resample",
+        "H1_ws": -0.004,
+        "H1_content": 0.012,
+        "H3_ws": -0.009,
+        "H3_content": -0.0001
+      },
+      {
+        "model": "gemma-2-2b-it",
+        "operator": "mean-blend",
+        "H1_ws": 0.231,
+        "H1_content": -0.116,
+        "H3_ws": 0.715,
+        "H3_content": -0.002
+      },
+      {
+        "model": "gemma-2-2b-it",
+        "operator": "mild-resample",
+        "H1_ws": -0.004,
+        "H1_content": 0.009,
+        "H3_ws": 0.014,
+        "H3_content": -0.001
+      }
+    ]
+  },
+  "non_cai_logit_lens": {
+    "domain_pair": "GSM8K_vs_Wikitext",
+    "metric": "H1 logit-lens style top-1 domain difference, band means over layer thirds",
+    "source_files": [
+      "results/raw/h1_content_effect/OLMo-2-1124-7B-Instruct_y1_logit_lens.json",
+      "results/raw/h1_content_effect/Qwen3-1.7B_y1_logit_lens.json",
+      "results/raw/h1_content_effect/gemma-2-9b-it_y1_logit_lens.json"
+    ],
+    "rows": [
+      {
+        "model": "OLMo-2-1124-7B-Instruct",
+        "delta_chars_per_token": 0.959,
+        "early_content": -0.011,
+        "mid_content": 0.021,
+        "late_content": 0.286,
+        "early_ws": -0.001,
+        "mid_ws": -0.029,
+        "late_ws": 0.128
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "delta_chars_per_token": 1.214,
+        "early_content": -0.001,
+        "mid_content": 0.013,
+        "late_content": 0.263,
+        "early_ws": -0.001,
+        "mid_ws": -0.001,
+        "late_ws": 0.21
+      },
+      {
+        "model": "gemma-2-9b-it",
+        "delta_chars_per_token": 1.304,
+        "early_content": 0.0,
+        "mid_content": 0.005,
+        "late_content": 0.247,
+        "early_ws": -0.002,
+        "mid_ws": 0.173,
+        "late_ws": 0.256
+      }
+    ]
+  },
+  "h3_logprob_boundary": {
+    "domain_pair": "GSM8K_vs_Wikitext",
+    "metric": "aggregate H3 CAI, top-1 versus logprob",
+    "source": "results/raw/h3_target_type_decomposition/*_results.json horizon_curve",
+    "notes": "Released artifacts contain aggregate H3 logprob CAI, not target-type logprob cells. This is therefore a boundary check showing that top-1 and logprob readouts need separate auditing.",
+    "rows": [
+      {
+        "model": "Qwen2.5-7B-Instruct",
+        "mean_blend_H3_top1": 0.025,
+        "mean_blend_H3_logprob": -1.032,
+        "mild_resample_H3_top1": -0.001,
+        "mild_resample_H3_logprob": -1.434
+      },
+      {
+        "model": "Llama-3.2-3B-Instruct",
+        "mean_blend_H3_top1": 0.041,
+        "mean_blend_H3_logprob": 0.144,
+        "mild_resample_H3_top1": -0.001,
+        "mild_resample_H3_logprob": -0.104
+      },
+      {
+        "model": "gemma-2-2b-it",
+        "mean_blend_H3_top1": 0.041,
+        "mean_blend_H3_logprob": 0.252,
+        "mild_resample_H3_top1": -0.001,
+        "mild_resample_H3_logprob": -0.002
+      }
+    ]
+  }
+}

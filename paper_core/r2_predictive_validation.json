@@ -1,0 +1,267 @@
+{
+  "source": "HotpotQA/AGNews DD rows + code/Wikitext DD rows + GSM8K/Wikitext target-type anchor + per-sequence interaction test + CPU tokenizer extension (r2_predictive_extensions.json, 2026-04-27) for delta_ws_target_rate and delta_chars_per_token on rows not covered by the anchor artifact.",
+  "description": "Predictive validation as a risk gradient. All 11 model x domain-pair rows carry a direct target whitespace-rate gap (delta_ws_target_rate) and a chars-per-token proxy (delta_chars_per_token). The rows are clustered into three domain pairs, so correlations are exploratory screening evidence rather than domain-general significance tests. On the full row set, delta_chars_per_token is the more robust cross-pair predictor; delta_ws_target_rate behaves as expected within the question-answer and prose-vs-prose comparisons but saturates on code, where whitespace tokens are semantically necessary and the DD does not collapse the way it does for prose pairs. We therefore report chars-per-token as the pre-run screening proxy and delta_ws_target_rate as the direct explanatory variable for non-code pairs.",
+  "predictors": {
+    "direct_explanatory_variable_non_code_pairs": "delta_ws_target_rate = P_R(target is whitespace) - P_N(target is whitespace) at horizon H3 with the same released target-type token classifier. Within GSM8K/Wikitext and HotpotQA/AGNews, target whitespace-rate tracks DD magnitude; on code vs Wikitext the target rate is high but DD is small or negative because code whitespace is syntactically load-bearing.",
+    "cheap_pre_run_screening_proxy": "delta_chars_per_token = mean_chars_per_token(N) - mean_chars_per_token(R). This is the most robust single predictor across the 11 rows (Pearson r ~ 0.78, Spearman rho ~ 0.72).",
+    "source_convention": "GSM8K/Wikitext primary rows use cached GSM8K/Wikitext target-type counts; the remaining rows were filled on CPU via compute_target_rate_extensions.py using the canonical HotpotQA/AGNews loader (question+answer only, 30-80 tokens) and CodeSearchNet/Wikitext loader (30-250 tokens) to match the DD evaluation sequences."
+  },
+  "model_pair_rows": [
+    {
+      "domain_pair": "GSM8K_vs_Wikitext",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "tokenizer_family": "Qwen",
+      "delta_chars_per_token": 1.196,
+      "delta_ws_target_rate": 0.0559,
+      "delta_ws_target_rate_source": "target_type_decomposition",
+      "DD_I": 0.5193,
+      "ci": [
+        0.4705,
+        0.5621
+      ],
+      "p_display": "<1e-4"
+    },
+    {
+      "domain_pair": "GSM8K_vs_Wikitext",
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "tokenizer_family": "Llama",
+      "delta_chars_per_token": 0.889,
+      "delta_ws_target_rate": 0.0664,
+      "delta_ws_target_rate_source": "target_type_decomposition",
+      "DD_I": 0.8133,
+      "ci": [
+        0.7811,
+        0.8436
+      ],
+      "p_display": "<1e-4"
+    },
+    {
+      "domain_pair": "GSM8K_vs_Wikitext",
+      "model": "google/gemma-2-2b-it",
+      "tokenizer_family": "Gemma",
+      "delta_chars_per_token": 1.312,
+      "delta_ws_target_rate": 0.0551,
+      "delta_ws_target_rate_source": "target_type_decomposition",
+      "DD_I": 0.685,
+      "ci": [
+        0.6534,
+        0.7192
+      ],
+      "p_display": "<1e-4"
+    },
+    {
+      "domain_pair": "GSM8K_vs_Wikitext",
+      "model": "google/gemma-2-9b-it",
+      "tokenizer_family": "Gemma",
+      "delta_chars_per_token": 1.261,
+      "delta_ws_target_rate": 0.05268,
+      "delta_ws_target_rate_source": "CPU_tokenizer_pass",
+      "DD_I": 0.6034,
+      "ci": [
+        0.5729,
+        0.6325
+      ],
+      "p_display": "<1e-4"
+    },
+    {
+      "domain_pair": "GSM8K_vs_Wikitext",
+      "model": "NousResearch/Hermes-3-Llama-3.1-8B",
+      "tokenizer_family": "Llama",
+      "delta_chars_per_token": 0.8292,
+      "delta_ws_target_rate": 0.06422,
+      "delta_ws_target_rate_source": "CPU_tokenizer_pass",
+      "DD_I": 0.7968,
+      "ci": [
+        0.7597,
+        0.8312
+      ],
+      "p_display": "<1e-4"
+    },
+    {
+      "domain_pair": "code_vs_Wikitext",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "tokenizer_family": "Qwen",
+      "delta_chars_per_token": -0.0595,
+      "delta_ws_target_rate": 0.10425,
+      "delta_ws_target_rate_source": "CPU_tokenizer_pass",
+      "DD_I": -0.0272,
+      "ci": null,
+      "p_display": "1.0"
+    },
+    {
+      "domain_pair": "code_vs_Wikitext",
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "tokenizer_family": "Llama",
+      "delta_chars_per_token": -0.0121,
+      "delta_ws_target_rate": 0.10256,
+      "delta_ws_target_rate_source": "CPU_tokenizer_pass",
+      "DD_I": 0.0684,
+      "ci": null,
+      "p_display": "<0.001"
+    },
+    {
+      "domain_pair": "code_vs_Wikitext",
+      "model": "google/gemma-2-2b-it",
+      "tokenizer_family": "Gemma",
+      "delta_chars_per_token": 0.9211,
+      "delta_ws_target_rate": 0.15047,
+      "delta_ws_target_rate_source": "CPU_tokenizer_pass",
+      "DD_I": 0.2846,
+      "ci": null,
+      "p_display": "<0.001"
+    },
+    {
+      "domain_pair": "HotpotQA_vs_AGNews",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "tokenizer_family": "Qwen",
+      "delta_chars_per_token": 0.4339,
+      "delta_ws_target_rate": 0.01335,
+      "delta_ws_target_rate_source": "CPU_tokenizer_pass",
+      "DD_I": -0.1909,
+      "ci": null,
+      "p_display": "1.0"
+    },
+    {
+      "domain_pair": "HotpotQA_vs_AGNews",
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "tokenizer_family": "Llama",
+      "delta_chars_per_token": 0.2201,
+      "delta_ws_target_rate": 0.01113,
+      "delta_ws_target_rate_source": "CPU_tokenizer_pass",
+      "DD_I": -0.0079,
+      "ci": null,
+      "p_display": "1.0"
+    },
+    {
+      "domain_pair": "HotpotQA_vs_AGNews",
+      "model": "google/gemma-2-2b-it",
+      "tokenizer_family": "Gemma",
+      "delta_chars_per_token": 0.4926,
+      "delta_ws_target_rate": 0.03921,
+      "delta_ws_target_rate_source": "CPU_tokenizer_pass",
+      "DD_I": 0.1464,
+      "ci": null,
+      "p_display": "<0.001"
+    }
+  ],
+  "domain_pair_summary": {
+    "GSM8K_vs_Wikitext": {
+      "n_model_rows": 5,
+      "delta_chars_per_token": {
+        "mean": 1.0974,
+        "min": 0.8292,
+        "max": 1.312
+      },
+      "delta_ws_target_rate": {
+        "mean": 0.0589,
+        "min": 0.0527,
+        "max": 0.0664
+      },
+      "DD_I": {
+        "mean": 0.6836,
+        "min": 0.5193,
+        "max": 0.8133
+      }
+    },
+    "HotpotQA_vs_AGNews": {
+      "n_model_rows": 3,
+      "delta_chars_per_token": {
+        "mean": 0.3822,
+        "min": 0.2201,
+        "max": 0.4926
+      },
+      "delta_ws_target_rate": {
+        "mean": 0.0212,
+        "min": 0.0111,
+        "max": 0.0392
+      },
+      "DD_I": {
+        "mean": -0.0175,
+        "min": -0.1909,
+        "max": 0.1464
+      }
+    },
+    "code_vs_Wikitext": {
+      "n_model_rows": 3,
+      "delta_chars_per_token": {
+        "mean": 0.2832,
+        "min": -0.0595,
+        "max": 0.9211
+      },
+      "delta_ws_target_rate": {
+        "mean": 0.1191,
+        "min": 0.1026,
+        "max": 0.1505
+      },
+      "DD_I": {
+        "mean": 0.1086,
+        "min": -0.0272,
+        "max": 0.2846
+      }
+    }
+  },
+  "correlations_full_rows": {
+    "n": 11,
+    "pearson_r_ws_target_rate": 0.093,
+    "spearman_rho_ws_target_rate": 0.209,
+    "pearson_r_chars_per_token": 0.783,
+    "spearman_rho_chars_per_token": 0.718,
+    "note": "All 11 model x domain-pair rows now carry a direct target-rate predictor. Because the rows are clustered into three domain pairs, these correlations are used as exploratory screening summaries rather than formal significance tests. delta_ws_target_rate is the primary explanatory predictor for non-code pairs; delta_chars_per_token is reported for comparability with the pre-run screening proxy."
+  },
+  "cluster_analysis_note": "The row count has only three domain-pair clusters. We therefore do not fit a mixed-effects or cluster-robust regression in the manuscript; domain-pair aggregation and leave-one-domain-pair sensitivity are the appropriate descriptive checks for this stage.",
+  "leave_one_family_sensitivity": {
+    "drop_Gemma": {
+      "n": 7,
+      "pearson_ws": 0.192,
+      "spearman_ws": 0.179,
+      "pearson_chars": 0.771,
+      "spearman_chars": 0.643
+    },
+    "drop_Llama": {
+      "n": 7,
+      "pearson_ws": 0.064,
+      "spearman_ws": 0.214,
+      "pearson_chars": 0.901,
+      "spearman_chars": 0.964
+    },
+    "drop_Qwen": {
+      "n": 8,
+      "pearson_ws": 0.006,
+      "spearman_ws": 0.31,
+      "pearson_chars": 0.778,
+      "spearman_chars": 0.619
+    }
+  },
+  "leave_one_pair_sensitivity": {
+    "drop_GSM8K_vs_Wikitext": {
+      "n": 6,
+      "pearson_ws": 0.666,
+      "spearman_ws": 0.486,
+      "pearson_chars": 0.538,
+      "spearman_chars": 0.6
+    },
+    "drop_HotpotQA_vs_AGNews": {
+      "n": 8,
+      "pearson_ws": -0.689,
+      "spearman_ws": -0.524,
+      "pearson_chars": 0.784,
+      "spearman_chars": 0.429
+    },
+    "drop_code_vs_Wikitext": {
+      "n": 8,
+      "pearson_ws": 0.961,
+      "spearman_ws": 0.905,
+      "pearson_chars": 0.771,
+      "spearman_chars": 0.619
+    }
+  },
+  "risk_gradient_summary": {
+    "large_risk_region": "GSM8K/Wikitext: delta_ws_target_rate in [+0.053, +0.066], chars gap [+0.83, +1.31]; DD I in [+0.52, +0.81], 5/5 p<1e-4. Both predictors agree.",
+    "boundary_region": "code_vs_Wikitext: delta_ws_target_rate in [+0.103, +0.150] (nominally high) but delta_chars_per_token in [-0.06, +0.92]; DD I -0.03 to +0.28, 2/3 significant. This cell is the predictive test's informative boundary: target whitespace rate overstates risk for code because code whitespace is load-bearing and does not behave like prose whitespace under ablation. The chars-per-token proxy, which already accounts for token length divergence, better tracks the observed DD outcome.",
+    "low_risk_region": "HotpotQA/AGNews: delta_ws_target_rate in [+0.011, +0.039], chars gap [+0.22, +0.49]; DD I -0.19 to +0.15, 2/3 null/reversal, one small positive Gemma cell. Both predictors agree that this is a low-risk region."
+  },
+  "observed_predictor_behavior": {
+    "take_home": "Target whitespace-rate is a clean explanatory variable for prose-vs-prose contrasts (GSM8K/Wikitext, HotpotQA/AGNews) but loses its monotonic relationship with DD on code because code whitespace is syntactically necessary. Chars-per-token, which aggregates both whitespace-rate and token-length checks, is the more cross-pair-robust predictor at the current row count.",
+    "when_to_use_which": "Before running a DD audit, use chars-per-token as a cheap pre-run screening proxy. When writing up, decompose the effect using target whitespace-rate for pairs where whitespace is not syntactically load-bearing; use chars-per-token as the main predictor whenever one side is a code-like corpus."
+  }
+}

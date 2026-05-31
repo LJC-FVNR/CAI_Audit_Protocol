@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+
+.DS_Store
+
+results/raw/*
+!results/raw/.gitkeep
+
+*.lock
+.run.lock
+.run_controls.lock

@@ -1,0 +1,2778 @@
+{
+  "created_utc": "2026-04-30T04:56:15.523111+00:00",
+  "selection_locked": false,
+  "horizon": 3,
+  "target_sequences_per_side": 200,
+  "tokenizers": [
+    "Qwen2.5-7B-Instruct",
+    "Llama-3.2-3B-Instruct",
+    "gemma-2-2b-it"
+  ],
+  "candidate_pairs": [
+    {
+      "pair_id": "GSM8K_vs_AGNews",
+      "R_domain": "GSM8K",
+      "N_domain": "AGNews",
+      "loader_status": "existing_or_new_viable",
+      "dataset_sources": [
+        "GSM8K",
+        "AGNews"
+      ],
+      "filters": {
+        "min_tokens": 30,
+        "max_tokens": 250,
+        "seed": 42
+      },
+      "structural_whitespace_flag": false,
+      "n_matched_R": 200,
+      "n_matched_N": 200,
+      "by_tokenizer": {
+        "Qwen2.5-7B-Instruct": {
+          "model_id": "Qwen/Qwen2.5-7B-Instruct",
+          "delta_ws_target_rate": 0.052484,
+          "delta_chars_per_token": 0.915267,
+          "target_type_js_divergence": 0.036772,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 25192,
+            "target_type_counts": {
+              "whitespace": 2100,
+              "content_word": 9041,
+              "number": 5656,
+              "punctuation": 2240,
+              "function_word": 6155
+            },
+            "target_type_distribution": {
+              "whitespace": 0.08335979676087647,
+              "content_word": 0.35888377262623056,
+              "number": 0.22451571927596062,
+              "punctuation": 0.0889171165449349,
+              "function_word": 0.24432359479199747
+            },
+            "ws_target_rate": 0.08335979676087647,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 2100,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 3.2568238213399505,
+            "n_tokens_sampled": 25792
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 12858,
+            "target_type_counts": {
+              "whitespace": 397,
+              "content_word": 7037,
+              "number": 985,
+              "punctuation": 1586,
+              "function_word": 2853
+            },
+            "target_type_distribution": {
+              "whitespace": 0.030875719396484678,
+              "content_word": 0.5472857365064552,
+              "number": 0.07660600404417484,
+              "punctuation": 0.12334733240006222,
+              "function_word": 0.22188520765282316
+            },
+            "ws_target_rate": 0.030875719396484678,
+            "whitespace_subtypes": {
+              "plain_space": 0.982367758186398,
+              "newline": 0.0,
+              "multi_space_indentation": 0.017632241813602016,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 390,
+              "newline": 0,
+              "multi_space_indentation": 7,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.172090949621043,
+            "n_tokens_sampled": 13458
+          }
+        },
+        "Llama-3.2-3B-Instruct": {
+          "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+          "delta_ws_target_rate": 0.065632,
+          "delta_chars_per_token": 0.826769,
+          "target_type_js_divergence": 0.033927,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 23588,
+            "target_type_counts": {
+              "whitespace": 2199,
+              "content_word": 9479,
+              "number": 3293,
+              "punctuation": 2306,
+              "function_word": 6311
+            },
+            "target_type_distribution": {
+              "whitespace": 0.0932253688316093,
+              "content_word": 0.40185687637781925,
+              "number": 0.1396048838392403,
+              "punctuation": 0.09776157368153299,
+              "function_word": 0.2675512972697982
+            },
+            "ws_target_rate": 0.0932253688316093,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 2199,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 3.5989746981974533,
+            "n_tokens_sampled": 24188
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 11271,
+            "target_type_counts": {
+              "whitespace": 311,
+              "content_word": 6482,
+              "number": 424,
+              "punctuation": 1384,
+              "function_word": 2670
+            },
+            "target_type_distribution": {
+              "whitespace": 0.027592937627539702,
+              "content_word": 0.5751042498447343,
+              "number": 0.03761866737645284,
+              "punctuation": 0.1227930086061574,
+              "function_word": 0.2368911365451158
+            },
+            "ws_target_rate": 0.027592937627539702,
+            "whitespace_subtypes": {
+              "plain_space": 0.9903536977491961,
+              "newline": 0.0,
+              "multi_space_indentation": 0.00964630225080386,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 308,
+              "newline": 0,
+              "multi_space_indentation": 3,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.425743408305956,
+            "n_tokens_sampled": 11871
+          }
+        },
+        "gemma-2-2b-it": {
+          "model_id": "google/gemma-2-2b-it",
+          "delta_ws_target_rate": 0.054036,
+          "delta_chars_per_token": 0.89762,
+          "target_type_js_divergence": 0.038631,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 25459,
+            "target_type_counts": {
+              "whitespace": 2151,
+              "content_word": 8926,
+              "number": 5722,
+              "punctuation": 2430,
+              "function_word": 6230
+            },
+            "target_type_distribution": {
+              "whitespace": 0.0844887858910405,
+              "content_word": 0.35060293020150046,
+              "number": 0.22475352527593384,
+              "punctuation": 0.09544758238736792,
+              "function_word": 0.24470717624415728
+            },
+            "ws_target_rate": 0.0844887858910405,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 2151,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 3.305460685367819,
+            "n_tokens_sampled": 26059
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 12577,
+            "target_type_counts": {
+              "whitespace": 383,
+              "content_word": 6517,
+              "number": 957,
+              "punctuation": 2021,
+              "function_word": 2699
+            },
+            "target_type_distribution": {
+              "whitespace": 0.03045241313508786,
+              "content_word": 0.518168084598871,
+              "number": 0.0760912777291882,
+              "punctuation": 0.16069014868410592,
+              "function_word": 0.21459807585274707
+            },
+            "ws_target_rate": 0.03045241313508786,
+            "whitespace_subtypes": {
+              "plain_space": 0.5013054830287206,
+              "newline": 0.0,
+              "multi_space_indentation": 0.49869451697127937,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 192,
+              "newline": 0,
+              "multi_space_indentation": 191,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.203081126204751,
+            "n_tokens_sampled": 13177
+          }
+        }
+      },
+      "risk_region_pre_audit": "high",
+      "selection_notes": "large positive whitespace-rate and chars/token gaps in a prose pair; mean_delta_ws=+0.0574, mean_delta_chars=+0.8799, mean_js=0.0364",
+      "n_usable_tokenizers": 3
+    },
+    {
+      "pair_id": "GSM8K_vs_TinyStories",
+      "R_domain": "GSM8K",
+      "N_domain": "TinyStories",
+      "loader_status": "existing_or_new_viable",
+      "dataset_sources": [
+        "GSM8K",
+        "TinyStories"
+      ],
+      "filters": {
+        "min_tokens": 30,
+        "max_tokens": 250,
+        "seed": 42
+      },
+      "structural_whitespace_flag": false,
+      "n_matched_R": 200,
+      "n_matched_N": 200,
+      "by_tokenizer": {
+        "Qwen2.5-7B-Instruct": {
+          "model_id": "Qwen/Qwen2.5-7B-Instruct",
+          "delta_ws_target_rate": 0.076522,
+          "delta_chars_per_token": 0.961356,
+          "target_type_js_divergence": 0.110443,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 31437,
+            "target_type_counts": {
+              "whitespace": 2600,
+              "content_word": 11549,
+              "number": 7002,
+              "punctuation": 2679,
+              "function_word": 7607
+            },
+            "target_type_distribution": {
+              "whitespace": 0.08270509272513281,
+              "content_word": 0.3673696599548303,
+              "number": 0.22273117663899228,
+              "punctuation": 0.08521805515793492,
+              "function_word": 0.2419760155231097
+            },
+            "ws_target_rate": 0.08270509272513281,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 2600,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 3.290476636389175,
+            "n_tokens_sampled": 32037
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 33641,
+            "target_type_counts": {
+              "whitespace": 208,
+              "content_word": 16219,
+              "number": 4,
+              "punctuation": 4303,
+              "function_word": 12907
+            },
+            "target_type_distribution": {
+              "whitespace": 0.0061829315418685535,
+              "content_word": 0.482120032103683,
+              "number": 0.00011890252965131834,
+              "punctuation": 0.1279093962724057,
+              "function_word": 0.38366873755239145
+            },
+            "ws_target_rate": 0.0061829315418685535,
+            "whitespace_subtypes": {
+              "plain_space": 0.028846153846153848,
+              "newline": 0.9711538461538461,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 6,
+              "newline": 202,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.251832598347011,
+            "n_tokens_sampled": 34241
+          }
+        },
+        "Llama-3.2-3B-Instruct": {
+          "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+          "delta_ws_target_rate": 0.08556,
+          "delta_chars_per_token": 0.591149,
+          "target_type_js_divergence": 0.076707,
+          "R": {
+            "n_sequences": 195,
+            "n_target_positions": 29585,
+            "target_type_counts": {
+              "whitespace": 2707,
+              "content_word": 12278,
+              "number": 3975,
+              "punctuation": 2789,
+              "function_word": 7836
+            },
+            "target_type_distribution": {
+              "whitespace": 0.09149907047490283,
+              "content_word": 0.4150076052053405,
+              "number": 0.13435862768294743,
+              "punctuation": 0.09427074531012337,
+              "function_word": 0.26486395132668583
+            },
+            "ws_target_rate": 0.09149907047490283,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 2707,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 3.662877030162413,
+            "n_tokens_sampled": 30170
+          },
+          "N": {
+            "n_sequences": 195,
+            "n_target_positions": 32329,
+            "target_type_counts": {
+              "whitespace": 192,
+              "content_word": 15596,
+              "number": 4,
+              "punctuation": 4143,
+              "function_word": 12394
+            },
+            "target_type_distribution": {
+              "whitespace": 0.00593894027034551,
+              "content_word": 0.48241516904327386,
+              "number": 0.0001237279222988648,
+              "punctuation": 0.1281511955210492,
+              "function_word": 0.38337096724303255
+            },
+            "ws_target_rate": 0.00593894027034551,
+            "whitespace_subtypes": {
+              "plain_space": 0.026041666666666668,
+              "newline": 0.9739583333333334,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 5,
+              "newline": 187,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.254025642583703,
+            "n_tokens_sampled": 32914
+          }
+        },
+        "gemma-2-2b-it": {
+          "model_id": "google/gemma-2-2b-it",
+          "delta_ws_target_rate": 0.059615,
+          "delta_chars_per_token": 0.862978,
+          "target_type_js_divergence": 0.098415,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 31556,
+            "target_type_counts": {
+              "whitespace": 2606,
+              "content_word": 11343,
+              "number": 7033,
+              "punctuation": 2909,
+              "function_word": 7665
+            },
+            "target_type_distribution": {
+              "whitespace": 0.08258334389656484,
+              "content_word": 0.3594562048421853,
+              "number": 0.22287362149828877,
+              "punctuation": 0.09218532133350235,
+              "function_word": 0.24290150842945873
+            },
+            "ws_target_rate": 0.08258334389656484,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 2606,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 3.337666376414977,
+            "n_tokens_sampled": 32156
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 33525,
+            "target_type_counts": {
+              "whitespace": 770,
+              "content_word": 15581,
+              "number": 4,
+              "punctuation": 4599,
+              "function_word": 12571
+            },
+            "target_type_distribution": {
+              "whitespace": 0.02296793437733035,
+              "content_word": 0.46475764354958987,
+              "number": 0.00011931394481730052,
+              "punctuation": 0.13718120805369127,
+              "function_word": 0.3749739000745712
+            },
+            "ws_target_rate": 0.02296793437733035,
+            "whitespace_subtypes": {
+              "plain_space": 0.21688311688311687,
+              "newline": 0.7805194805194805,
+              "multi_space_indentation": 0.0025974025974025974,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 167,
+              "newline": 601,
+              "multi_space_indentation": 2,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.200644688644688,
+            "n_tokens_sampled": 34125
+          }
+        }
+      },
+      "risk_region_pre_audit": "high",
+      "selection_notes": "large positive whitespace-rate and chars/token gaps in a prose pair; mean_delta_ws=+0.0739, mean_delta_chars=+0.8052, mean_js=0.0952",
+      "n_usable_tokenizers": 3
+    },
+    {
+      "pair_id": "HotpotQA_vs_Wikitext",
+      "R_domain": "HotpotQA",
+      "N_domain": "Wikitext",
+      "loader_status": "existing_or_new_viable",
+      "dataset_sources": [
+        "HotpotQA",
+        "Wikitext"
+      ],
+      "filters": {
+        "min_tokens": 30,
+        "max_tokens": 250,
+        "seed": 42
+      },
+      "structural_whitespace_flag": false,
+      "n_matched_R": 200,
+      "n_matched_N": 200,
+      "by_tokenizer": {
+        "Qwen2.5-7B-Instruct": {
+          "model_id": "Qwen/Qwen2.5-7B-Instruct",
+          "delta_ws_target_rate": 0.009007,
+          "delta_chars_per_token": 0.176118,
+          "target_type_js_divergence": 0.004336,
+          "R": {
+            "n_sequences": 51,
+            "n_target_positions": 2257,
+            "target_type_counts": {
+              "whitespace": 80,
+              "content_word": 1136,
+              "number": 259,
+              "punctuation": 246,
+              "function_word": 536
+            },
+            "target_type_distribution": {
+              "whitespace": 0.03544528134692069,
+              "content_word": 0.5033229951262738,
+              "number": 0.11475409836065574,
+              "punctuation": 0.10899424014178112,
+              "function_word": 0.23748338502436864
+            },
+            "ws_target_rate": 0.03544528134692069,
+            "whitespace_subtypes": {
+              "plain_space": 0.9875,
+              "newline": 0.0125,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 79,
+              "newline": 1,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.101659751037344,
+            "n_tokens_sampled": 2410
+          },
+          "N": {
+            "n_sequences": 51,
+            "n_target_positions": 2799,
+            "target_type_counts": {
+              "whitespace": 74,
+              "content_word": 1349,
+              "number": 210,
+              "punctuation": 401,
+              "function_word": 765
+            },
+            "target_type_distribution": {
+              "whitespace": 0.02643801357627724,
+              "content_word": 0.4819578420864595,
+              "number": 0.07502679528403002,
+              "punctuation": 0.14326545194712398,
+              "function_word": 0.2733118971061093
+            },
+            "ws_target_rate": 0.02643801357627724,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 74,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.277777777777778,
+            "n_tokens_sampled": 2952
+          }
+        },
+        "Llama-3.2-3B-Instruct": {
+          "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+          "delta_ws_target_rate": -0.003823,
+          "delta_chars_per_token": -0.040024,
+          "target_type_js_divergence": 0.003058,
+          "R": {
+            "n_sequences": 54,
+            "n_target_positions": 2368,
+            "target_type_counts": {
+              "whitespace": 68,
+              "content_word": 1308,
+              "number": 103,
+              "punctuation": 260,
+              "function_word": 629
+            },
+            "target_type_distribution": {
+              "whitespace": 0.028716216216216218,
+              "content_word": 0.5523648648648649,
+              "number": 0.04349662162162162,
+              "punctuation": 0.1097972972972973,
+              "function_word": 0.265625
+            },
+            "ws_target_rate": 0.028716216216216218,
+            "whitespace_subtypes": {
+              "plain_space": 0.9558823529411765,
+              "newline": 0.04411764705882353,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 65,
+              "newline": 3,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.433596837944664,
+            "n_tokens_sampled": 2530
+          },
+          "N": {
+            "n_sequences": 54,
+            "n_target_positions": 2981,
+            "target_type_counts": {
+              "whitespace": 97,
+              "content_word": 1460,
+              "number": 127,
+              "punctuation": 463,
+              "function_word": 834
+            },
+            "target_type_distribution": {
+              "whitespace": 0.032539416303253944,
+              "content_word": 0.48976853404897686,
+              "number": 0.042603153304260316,
+              "punctuation": 0.1553170077155317,
+              "function_word": 0.2797718886279772
+            },
+            "ws_target_rate": 0.032539416303253944,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 97,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.393573019408208,
+            "n_tokens_sampled": 3143
+          }
+        },
+        "gemma-2-2b-it": {
+          "model_id": "google/gemma-2-2b-it",
+          "delta_ws_target_rate": 0.032373,
+          "delta_chars_per_token": 0.386364,
+          "target_type_js_divergence": 0.005183,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 7630,
+            "target_type_counts": {
+              "whitespace": 440,
+              "content_word": 3683,
+              "number": 733,
+              "punctuation": 913,
+              "function_word": 1861
+            },
+            "target_type_distribution": {
+              "whitespace": 0.057667103538663174,
+              "content_word": 0.48269986893840106,
+              "number": 0.09606815203145479,
+              "punctuation": 0.11965923984272608,
+              "function_word": 0.24390563564875492
+            },
+            "ws_target_rate": 0.057667103538663174,
+            "whitespace_subtypes": {
+              "plain_space": 0.5022727272727273,
+              "newline": 0.45454545454545453,
+              "multi_space_indentation": 0.04318181818181818,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 221,
+              "newline": 200,
+              "multi_space_indentation": 19,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.24775212636695,
+            "n_tokens_sampled": 8230
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 17198,
+            "target_type_counts": {
+              "whitespace": 435,
+              "content_word": 8345,
+              "number": 1225,
+              "punctuation": 2254,
+              "function_word": 4939
+            },
+            "target_type_distribution": {
+              "whitespace": 0.025293638795208746,
+              "content_word": 0.4852308407954413,
+              "number": 0.07122921269915107,
+              "punctuation": 0.13106175136643797,
+              "function_word": 0.2871845563437609
+            },
+            "ws_target_rate": 0.025293638795208746,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 435,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.634116192830655,
+            "n_tokens_sampled": 17798
+          }
+        }
+      },
+      "risk_region_pre_audit": "low",
+      "selection_notes": "small target-mixture and chars/token gaps; mean_delta_ws=+0.0125, mean_delta_chars=+0.1742, mean_js=0.0042",
+      "n_usable_tokenizers": 3
+    },
+    {
+      "pair_id": "AGNews_vs_Wikitext",
+      "R_domain": "AGNews",
+      "N_domain": "Wikitext",
+      "loader_status": "existing_or_new_viable",
+      "dataset_sources": [
+        "AGNews",
+        "Wikitext"
+      ],
+      "filters": {
+        "min_tokens": 30,
+        "max_tokens": 250,
+        "seed": 42
+      },
+      "structural_whitespace_flag": false,
+      "n_matched_R": 82,
+      "n_matched_N": 82,
+      "by_tokenizer": {
+        "Qwen2.5-7B-Instruct": {
+          "model_id": "Qwen/Qwen2.5-7B-Instruct",
+          "delta_ws_target_rate": -0.009417,
+          "delta_chars_per_token": -0.072138,
+          "target_type_js_divergence": 0.004158,
+          "R": {
+            "n_sequences": 82,
+            "n_target_positions": 4245,
+            "target_type_counts": {
+              "whitespace": 67,
+              "content_word": 2422,
+              "number": 263,
+              "punctuation": 466,
+              "function_word": 1027
+            },
+            "target_type_distribution": {
+              "whitespace": 0.015783274440518257,
+              "content_word": 0.5705535924617197,
+              "number": 0.061955241460541814,
+              "punctuation": 0.10977620730270907,
+              "function_word": 0.24193168433451118
+            },
+            "ws_target_rate": 0.015783274440518257,
+            "whitespace_subtypes": {
+              "plain_space": 0.9701492537313433,
+              "newline": 0.0,
+              "multi_space_indentation": 0.029850746268656716,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 65,
+              "newline": 0,
+              "multi_space_indentation": 2,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.395902916945001,
+            "n_tokens_sampled": 4491
+          },
+          "N": {
+            "n_sequences": 82,
+            "n_target_positions": 5119,
+            "target_type_counts": {
+              "whitespace": 129,
+              "content_word": 2483,
+              "number": 354,
+              "punctuation": 744,
+              "function_word": 1409
+            },
+            "target_type_distribution": {
+              "whitespace": 0.02520023442078531,
+              "content_word": 0.485055674936511,
+              "number": 0.06915413166634109,
+              "punctuation": 0.14534088689197108,
+              "function_word": 0.2752490720843915
+            },
+            "ws_target_rate": 0.02520023442078531,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 129,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.3237651444548,
+            "n_tokens_sampled": 5365
+          }
+        },
+        "Llama-3.2-3B-Instruct": {
+          "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+          "delta_ws_target_rate": -0.009963,
+          "delta_chars_per_token": -0.047759,
+          "target_type_js_divergence": 0.004189,
+          "R": {
+            "n_sequences": 75,
+            "n_target_positions": 3774,
+            "target_type_counts": {
+              "whitespace": 62,
+              "content_word": 2221,
+              "number": 124,
+              "punctuation": 431,
+              "function_word": 936
+            },
+            "target_type_distribution": {
+              "whitespace": 0.016428192898781134,
+              "content_word": 0.5885002649708532,
+              "number": 0.03285638579756227,
+              "punctuation": 0.1142024377318495,
+              "function_word": 0.2480127186009539
+            },
+            "ws_target_rate": 0.016428192898781134,
+            "whitespace_subtypes": {
+              "plain_space": 0.9838709677419355,
+              "newline": 0.0,
+              "multi_space_indentation": 0.016129032258064516,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 61,
+              "newline": 0,
+              "multi_space_indentation": 1,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.51712928232058,
+            "n_tokens_sampled": 3999
+          },
+          "N": {
+            "n_sequences": 75,
+            "n_target_positions": 4509,
+            "target_type_counts": {
+              "whitespace": 119,
+              "content_word": 2261,
+              "number": 162,
+              "punctuation": 664,
+              "function_word": 1303
+            },
+            "target_type_distribution": {
+              "whitespace": 0.026391661122200046,
+              "content_word": 0.5014415613218008,
+              "number": 0.03592814371257485,
+              "punctuation": 0.14726103348857839,
+              "function_word": 0.2889776003548459
+            },
+            "ws_target_rate": 0.026391661122200046,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 119,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.469370511195606,
+            "n_tokens_sampled": 4734
+          }
+        },
+        "gemma-2-2b-it": {
+          "model_id": "google/gemma-2-2b-it",
+          "delta_ws_target_rate": -0.0104,
+          "delta_chars_per_token": 0.136508,
+          "target_type_js_divergence": 0.002518,
+          "R": {
+            "n_sequences": 82,
+            "n_target_positions": 4349,
+            "target_type_counts": {
+              "whitespace": 68,
+              "content_word": 2303,
+              "number": 292,
+              "punctuation": 631,
+              "function_word": 1055
+            },
+            "target_type_distribution": {
+              "whitespace": 0.01563577833984824,
+              "content_word": 0.5295470223039779,
+              "number": 0.06714187169464245,
+              "punctuation": 0.14509082547712118,
+              "function_word": 0.24258450218441022
+            },
+            "ws_target_rate": 0.01563577833984824,
+            "whitespace_subtypes": {
+              "plain_space": 0.7647058823529411,
+              "newline": 0.0,
+              "multi_space_indentation": 0.23529411764705882,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 52,
+              "newline": 0,
+              "multi_space_indentation": 16,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.416539717083786,
+            "n_tokens_sampled": 4595
+          },
+          "N": {
+            "n_sequences": 82,
+            "n_target_positions": 5070,
+            "target_type_counts": {
+              "whitespace": 132,
+              "content_word": 2404,
+              "number": 356,
+              "punctuation": 708,
+              "function_word": 1470
+            },
+            "target_type_distribution": {
+              "whitespace": 0.02603550295857988,
+              "content_word": 0.47416173570019726,
+              "number": 0.07021696252465483,
+              "punctuation": 0.13964497041420118,
+              "function_word": 0.28994082840236685
+            },
+            "ws_target_rate": 0.02603550295857988,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 132,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.553047404063205,
+            "n_tokens_sampled": 5316
+          }
+        }
+      },
+      "risk_region_pre_audit": "low",
+      "selection_notes": "small target-mixture and chars/token gaps; mean_delta_ws=-0.0099, mean_delta_chars=+0.0055, mean_js=0.0036",
+      "n_usable_tokenizers": 3
+    },
+    {
+      "pair_id": "SQuAD_vs_AGNews",
+      "R_domain": "SQuAD",
+      "N_domain": "AGNews",
+      "loader_status": "existing_or_new_viable",
+      "dataset_sources": [
+        "SQuAD",
+        "AGNews"
+      ],
+      "filters": {
+        "min_tokens": 30,
+        "max_tokens": 250,
+        "seed": 42
+      },
+      "structural_whitespace_flag": false,
+      "n_matched_R": 138,
+      "n_matched_N": 138,
+      "by_tokenizer": {
+        "Qwen2.5-7B-Instruct": {
+          "model_id": "Qwen/Qwen2.5-7B-Instruct",
+          "delta_ws_target_rate": 0.010079,
+          "delta_chars_per_token": 0.395093,
+          "target_type_js_divergence": 0.008567,
+          "R": {
+            "n_sequences": 118,
+            "n_target_positions": 4256,
+            "target_type_counts": {
+              "whitespace": 86,
+              "content_word": 2151,
+              "number": 373,
+              "punctuation": 486,
+              "function_word": 1160
+            },
+            "target_type_distribution": {
+              "whitespace": 0.020206766917293232,
+              "content_word": 0.5054041353383458,
+              "number": 0.08764097744360902,
+              "punctuation": 0.11419172932330827,
+              "function_word": 0.2725563909774436
+            },
+            "ws_target_rate": 0.020206766917293232,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 86,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.411279826464209,
+            "n_tokens_sampled": 4610
+          },
+          "N": {
+            "n_sequences": 118,
+            "n_target_positions": 4542,
+            "target_type_counts": {
+              "whitespace": 46,
+              "content_word": 2735,
+              "number": 175,
+              "punctuation": 420,
+              "function_word": 1166
+            },
+            "target_type_distribution": {
+              "whitespace": 0.010127697049757816,
+              "content_word": 0.6021576398062527,
+              "number": 0.03852928225451343,
+              "punctuation": 0.09247027741083223,
+              "function_word": 0.2567151034786438
+            },
+            "ws_target_rate": 0.010127697049757816,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 46,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.806372549019608,
+            "n_tokens_sampled": 4896
+          }
+        },
+        "Llama-3.2-3B-Instruct": {
+          "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+          "delta_ws_target_rate": 0.001359,
+          "delta_chars_per_token": 0.201523,
+          "target_type_js_divergence": 0.00262,
+          "R": {
+            "n_sequences": 119,
+            "n_target_positions": 4324,
+            "target_type_counts": {
+              "whitespace": 59,
+              "content_word": 2334,
+              "number": 133,
+              "punctuation": 507,
+              "function_word": 1291
+            },
+            "target_type_distribution": {
+              "whitespace": 0.01364477335800185,
+              "content_word": 0.5397779833487512,
+              "number": 0.030758556891766882,
+              "punctuation": 0.11725254394079555,
+              "function_word": 0.2985661424606845
+            },
+            "ws_target_rate": 0.01364477335800185,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 59,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.664601580858791,
+            "n_tokens_sampled": 4681
+          },
+          "N": {
+            "n_sequences": 119,
+            "n_target_positions": 4558,
+            "target_type_counts": {
+              "whitespace": 56,
+              "content_word": 2784,
+              "number": 125,
+              "punctuation": 435,
+              "function_word": 1158
+            },
+            "target_type_distribution": {
+              "whitespace": 0.01228609039052216,
+              "content_word": 0.6107942079859587,
+              "number": 0.027424308907415533,
+              "punctuation": 0.09543659499780606,
+              "function_word": 0.2540587977182975
+            },
+            "ws_target_rate": 0.01228609039052216,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 56,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.8661241098677515,
+            "n_tokens_sampled": 4915
+          }
+        },
+        "gemma-2-2b-it": {
+          "model_id": "google/gemma-2-2b-it",
+          "delta_ws_target_rate": 0.011634,
+          "delta_chars_per_token": 0.386189,
+          "target_type_js_divergence": 0.010921,
+          "R": {
+            "n_sequences": 138,
+            "n_target_positions": 4876,
+            "target_type_counts": {
+              "whitespace": 103,
+              "content_word": 2344,
+              "number": 458,
+              "punctuation": 634,
+              "function_word": 1337
+            },
+            "target_type_distribution": {
+              "whitespace": 0.021123872026251024,
+              "content_word": 0.4807219031993437,
+              "number": 0.09392945036915505,
+              "punctuation": 0.13002461033634127,
+              "function_word": 0.27420016406890896
+            },
+            "ws_target_rate": 0.021123872026251024,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 103,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.509640831758034,
+            "n_tokens_sampled": 5290
+          },
+          "N": {
+            "n_sequences": 138,
+            "n_target_positions": 5269,
+            "target_type_counts": {
+              "whitespace": 50,
+              "content_word": 3079,
+              "number": 187,
+              "punctuation": 597,
+              "function_word": 1356
+            },
+            "target_type_distribution": {
+              "whitespace": 0.00948946669197191,
+              "content_word": 0.5843613588916303,
+              "number": 0.03549060542797495,
+              "punctuation": 0.11330423230214462,
+              "function_word": 0.2573543366862782
+            },
+            "ws_target_rate": 0.00948946669197191,
+            "whitespace_subtypes": {
+              "plain_space": 0.86,
+              "newline": 0.0,
+              "multi_space_indentation": 0.14,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 43,
+              "newline": 0,
+              "multi_space_indentation": 7,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.895829667429175,
+            "n_tokens_sampled": 5683
+          }
+        }
+      },
+      "risk_region_pre_audit": "low",
+      "selection_notes": "small target-mixture and chars/token gaps; mean_delta_ws=+0.0077, mean_delta_chars=+0.3276, mean_js=0.0074",
+      "n_usable_tokenizers": 3
+    },
+    {
+      "pair_id": "SQuAD_vs_Wikitext",
+      "R_domain": "SQuAD",
+      "N_domain": "Wikitext",
+      "loader_status": "existing_or_new_viable",
+      "dataset_sources": [
+        "SQuAD",
+        "Wikitext"
+      ],
+      "filters": {
+        "min_tokens": 30,
+        "max_tokens": 250,
+        "seed": 42
+      },
+      "structural_whitespace_flag": false,
+      "n_matched_R": 94,
+      "n_matched_N": 94,
+      "by_tokenizer": {
+        "Qwen2.5-7B-Instruct": {
+          "model_id": "Qwen/Qwen2.5-7B-Instruct",
+          "delta_ws_target_rate": -0.00943,
+          "delta_chars_per_token": -0.241508,
+          "target_type_js_divergence": 0.003388,
+          "R": {
+            "n_sequences": 89,
+            "n_target_positions": 2791,
+            "target_type_counts": {
+              "whitespace": 52,
+              "content_word": 1381,
+              "number": 254,
+              "punctuation": 289,
+              "function_word": 815
+            },
+            "target_type_distribution": {
+              "whitespace": 0.018631314940881404,
+              "content_word": 0.4948047294876388,
+              "number": 0.09100680759584379,
+              "punctuation": 0.10354711572912935,
+              "function_word": 0.2920100322465066
+            },
+            "ws_target_rate": 0.018631314940881404,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 52,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.441137998691955,
+            "n_tokens_sampled": 3058
+          },
+          "N": {
+            "n_sequences": 89,
+            "n_target_positions": 4597,
+            "target_type_counts": {
+              "whitespace": 129,
+              "content_word": 2200,
+              "number": 352,
+              "punctuation": 694,
+              "function_word": 1222
+            },
+            "target_type_distribution": {
+              "whitespace": 0.028061779421361756,
+              "content_word": 0.47857298237981294,
+              "number": 0.07657167718077007,
+              "punctuation": 0.15096802262345008,
+              "function_word": 0.26582553839460515
+            },
+            "ws_target_rate": 0.028061779421361756,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 129,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.1996299342105265,
+            "n_tokens_sampled": 4864
+          }
+        },
+        "Llama-3.2-3B-Instruct": {
+          "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+          "delta_ws_target_rate": -0.021888,
+          "delta_chars_per_token": -0.451025,
+          "target_type_js_divergence": 0.008192,
+          "R": {
+            "n_sequences": 69,
+            "n_target_positions": 2160,
+            "target_type_counts": {
+              "whitespace": 26,
+              "content_word": 1151,
+              "number": 74,
+              "punctuation": 223,
+              "function_word": 686
+            },
+            "target_type_distribution": {
+              "whitespace": 0.012037037037037037,
+              "content_word": 0.5328703703703703,
+              "number": 0.03425925925925926,
+              "punctuation": 0.10324074074074074,
+              "function_word": 0.3175925925925926
+            },
+            "ws_target_rate": 0.012037037037037037,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 26,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.739332488381918,
+            "n_tokens_sampled": 2367
+          },
+          "N": {
+            "n_sequences": 69,
+            "n_target_positions": 3154,
+            "target_type_counts": {
+              "whitespace": 107,
+              "content_word": 1547,
+              "number": 153,
+              "punctuation": 510,
+              "function_word": 837
+            },
+            "target_type_distribution": {
+              "whitespace": 0.03392517438173748,
+              "content_word": 0.4904882688649334,
+              "number": 0.04850982878883957,
+              "punctuation": 0.1616994292961319,
+              "function_word": 0.26537729866835763
+            },
+            "ws_target_rate": 0.03392517438173748,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 107,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.288307051472776,
+            "n_tokens_sampled": 3361
+          }
+        },
+        "gemma-2-2b-it": {
+          "model_id": "google/gemma-2-2b-it",
+          "delta_ws_target_rate": -0.006842,
+          "delta_chars_per_token": -0.029592,
+          "target_type_js_divergence": 0.001911,
+          "R": {
+            "n_sequences": 94,
+            "n_target_positions": 2920,
+            "target_type_counts": {
+              "whitespace": 65,
+              "content_word": 1363,
+              "number": 301,
+              "punctuation": 338,
+              "function_word": 853
+            },
+            "target_type_distribution": {
+              "whitespace": 0.02226027397260274,
+              "content_word": 0.46678082191780823,
+              "number": 0.10308219178082192,
+              "punctuation": 0.11575342465753424,
+              "function_word": 0.29212328767123286
+            },
+            "ws_target_rate": 0.02226027397260274,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 65,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.505309181761399,
+            "n_tokens_sampled": 3202
+          },
+          "N": {
+            "n_sequences": 94,
+            "n_target_positions": 4948,
+            "target_type_counts": {
+              "whitespace": 144,
+              "content_word": 2297,
+              "number": 401,
+              "punctuation": 728,
+              "function_word": 1378
+            },
+            "target_type_distribution": {
+              "whitespace": 0.02910266774454325,
+              "content_word": 0.46422797089733225,
+              "number": 0.08104284559417947,
+              "punctuation": 0.1471301535974131,
+              "function_word": 0.27849636216653195
+            },
+            "ws_target_rate": 0.02910266774454325,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 144,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.475717017208413,
+            "n_tokens_sampled": 5230
+          }
+        }
+      },
+      "risk_region_pre_audit": "low",
+      "selection_notes": "small target-mixture and chars/token gaps; mean_delta_ws=-0.0127, mean_delta_chars=-0.2407, mean_js=0.0045",
+      "n_usable_tokenizers": 3
+    },
+    {
+      "pair_id": "TinyStories_vs_AGNews",
+      "R_domain": "TinyStories",
+      "N_domain": "AGNews",
+      "loader_status": "existing_or_new_viable",
+      "dataset_sources": [
+        "TinyStories",
+        "AGNews"
+      ],
+      "filters": {
+        "min_tokens": 30,
+        "max_tokens": 250,
+        "seed": 42
+      },
+      "structural_whitespace_flag": false,
+      "n_matched_R": 200,
+      "n_matched_N": 200,
+      "by_tokenizer": {
+        "Qwen2.5-7B-Instruct": {
+          "model_id": "Qwen/Qwen2.5-7B-Instruct",
+          "delta_ws_target_rate": -0.025891,
+          "delta_chars_per_token": -0.10966,
+          "target_type_js_divergence": 0.043225,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 28419,
+            "target_type_counts": {
+              "whitespace": 147,
+              "content_word": 13760,
+              "number": 3,
+              "punctuation": 3677,
+              "function_word": 10832
+            },
+            "target_type_distribution": {
+              "whitespace": 0.005172595798585453,
+              "content_word": 0.4841831169288152,
+              "number": 0.00010556317956296844,
+              "punctuation": 0.1293852704176783,
+              "function_word": 0.381153453675358
+            },
+            "ws_target_rate": 0.005172595798585453,
+            "whitespace_subtypes": {
+              "plain_space": 0.006802721088435374,
+              "newline": 0.9931972789115646,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 1,
+              "newline": 146,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.29515145249664,
+            "n_tokens_sampled": 29019
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 12716,
+            "target_type_counts": {
+              "whitespace": 395,
+              "content_word": 6927,
+              "number": 994,
+              "punctuation": 1561,
+              "function_word": 2839
+            },
+            "target_type_distribution": {
+              "whitespace": 0.031063227430009437,
+              "content_word": 0.5447467757156339,
+              "number": 0.07816923560868197,
+              "punctuation": 0.12275872916011324,
+              "function_word": 0.2232620320855615
+            },
+            "ws_target_rate": 0.031063227430009437,
+            "whitespace_subtypes": {
+              "plain_space": 0.9848101265822785,
+              "newline": 0.0,
+              "multi_space_indentation": 0.015189873417721518,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 389,
+              "newline": 0,
+              "multi_space_indentation": 6,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.185491138480024,
+            "n_tokens_sampled": 13316
+          }
+        },
+        "Llama-3.2-3B-Instruct": {
+          "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+          "delta_ws_target_rate": -0.026355,
+          "delta_chars_per_token": 0.047154,
+          "target_type_js_divergence": 0.029773,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 28417,
+            "target_type_counts": {
+              "whitespace": 147,
+              "content_word": 13760,
+              "number": 1,
+              "punctuation": 3677,
+              "function_word": 10832
+            },
+            "target_type_distribution": {
+              "whitespace": 0.0051729598479783225,
+              "content_word": 0.484217193933209,
+              "number": 3.5190203047471584e-05,
+              "punctuation": 0.129394376605553,
+              "function_word": 0.3811802794102122
+            },
+            "ws_target_rate": 0.0051729598479783225,
+            "whitespace_subtypes": {
+              "plain_space": 0.006802721088435374,
+              "newline": 0.9931972789115646,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 1,
+              "newline": 146,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.295447496295275,
+            "n_tokens_sampled": 29017
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 12275,
+            "target_type_counts": {
+              "whitespace": 387,
+              "content_word": 6992,
+              "number": 488,
+              "punctuation": 1557,
+              "function_word": 2851
+            },
+            "target_type_distribution": {
+              "whitespace": 0.03152749490835031,
+              "content_word": 0.5696130346232179,
+              "number": 0.03975560081466395,
+              "punctuation": 0.12684317718940938,
+              "function_word": 0.23226069246435846
+            },
+            "ws_target_rate": 0.03152749490835031,
+            "whitespace_subtypes": {
+              "plain_space": 0.9844961240310077,
+              "newline": 0.0,
+              "multi_space_indentation": 0.015503875968992248,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 381,
+              "newline": 0,
+              "multi_space_indentation": 6,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.3426019417475725,
+            "n_tokens_sampled": 12875
+          }
+        },
+        "gemma-2-2b-it": {
+          "model_id": "google/gemma-2-2b-it",
+          "delta_ws_target_rate": -0.008321,
+          "delta_chars_per_token": -0.052283,
+          "target_type_js_divergence": 0.039308,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 28748,
+            "target_type_counts": {
+              "whitespace": 661,
+              "content_word": 13398,
+              "number": 4,
+              "punctuation": 3955,
+              "function_word": 10730
+            },
+            "target_type_distribution": {
+              "whitespace": 0.022992903854181162,
+              "content_word": 0.46604981216084596,
+              "number": 0.00013914011409489355,
+              "punctuation": 0.137574787811326,
+              "function_word": 0.37324335605955195
+            },
+            "ws_target_rate": 0.022992903854181162,
+            "whitespace_subtypes": {
+              "plain_space": 0.21482602118003025,
+              "newline": 0.7851739788199698,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 142,
+              "newline": 519,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.236949706964699,
+            "n_tokens_sampled": 29348
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 12678,
+            "target_type_counts": {
+              "whitespace": 397,
+              "content_word": 6531,
+              "number": 1008,
+              "punctuation": 2024,
+              "function_word": 2718
+            },
+            "target_type_distribution": {
+              "whitespace": 0.03131408739548825,
+              "content_word": 0.5151443445338382,
+              "number": 0.07950780880265026,
+              "punctuation": 0.1596466319608771,
+              "function_word": 0.21438712730714624
+            },
+            "ws_target_rate": 0.03131408739548825,
+            "whitespace_subtypes": {
+              "plain_space": 0.5289672544080605,
+              "newline": 0.0,
+              "multi_space_indentation": 0.47103274559193953,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 210,
+              "newline": 0,
+              "multi_space_indentation": 187,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.184666365416478,
+            "n_tokens_sampled": 13278
+          }
+        }
+      },
+      "risk_region_pre_audit": "ambiguous",
+      "selection_notes": "weak or inconsistent tokenizer-side signal; mean_delta_ws=-0.0202, mean_delta_chars=-0.0383, mean_js=0.0374",
+      "n_usable_tokenizers": 3
+    },
+    {
+      "pair_id": "TinyStories_vs_Wikitext",
+      "R_domain": "TinyStories",
+      "N_domain": "Wikitext",
+      "loader_status": "existing_or_new_viable",
+      "dataset_sources": [
+        "TinyStories",
+        "Wikitext"
+      ],
+      "filters": {
+        "min_tokens": 30,
+        "max_tokens": 250,
+        "seed": 42
+      },
+      "structural_whitespace_flag": false,
+      "n_matched_R": 200,
+      "n_matched_N": 200,
+      "by_tokenizer": {
+        "Qwen2.5-7B-Instruct": {
+          "model_id": "Qwen/Qwen2.5-7B-Instruct",
+          "delta_ws_target_rate": -0.02269,
+          "delta_chars_per_token": 0.112368,
+          "target_type_js_divergence": 0.033558,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 34084,
+            "target_type_counts": {
+              "whitespace": 217,
+              "content_word": 16409,
+              "number": 5,
+              "punctuation": 4374,
+              "function_word": 13079
+            },
+            "target_type_distribution": {
+              "whitespace": 0.006366623635723507,
+              "content_word": 0.48142823612252084,
+              "number": 0.00014669639713648633,
+              "punctuation": 0.12833000821499824,
+              "function_word": 0.38372843562962095
+            },
+            "ws_target_rate": 0.006366623635723507,
+            "whitespace_subtypes": {
+              "plain_space": 0.027649769585253458,
+              "newline": 0.9723502304147466,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 6,
+              "newline": 211,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.260206435243917,
+            "n_tokens_sampled": 34684
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 33624,
+            "target_type_counts": {
+              "whitespace": 977,
+              "content_word": 16175,
+              "number": 2533,
+              "punctuation": 4485,
+              "function_word": 9454
+            },
+            "target_type_distribution": {
+              "whitespace": 0.02905662621936712,
+              "content_word": 0.48105519866761837,
+              "number": 0.07533309540804188,
+              "punctuation": 0.1333868665239115,
+              "function_word": 0.28116821318106117
+            },
+            "ws_target_rate": 0.02905662621936712,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 977,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.372574801309023,
+            "n_tokens_sampled": 34224
+          }
+        },
+        "Llama-3.2-3B-Instruct": {
+          "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+          "delta_ws_target_rate": -0.023194,
+          "delta_chars_per_token": 0.279348,
+          "target_type_js_divergence": 0.020403,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 34037,
+            "target_type_counts": {
+              "whitespace": 213,
+              "content_word": 16386,
+              "number": 5,
+              "punctuation": 4377,
+              "function_word": 13056
+            },
+            "target_type_distribution": {
+              "whitespace": 0.006257895819255516,
+              "content_word": 0.4814172811939948,
+              "number": 0.00014689896289332198,
+              "punctuation": 0.12859535211681405,
+              "function_word": 0.3835825719070423
+            },
+            "ws_target_rate": 0.006257895819255516,
+            "whitespace_subtypes": {
+              "plain_space": 0.028169014084507043,
+              "newline": 0.971830985915493,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 6,
+              "newline": 207,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.257354851748131,
+            "n_tokens_sampled": 34637
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 33376,
+            "target_type_counts": {
+              "whitespace": 983,
+              "content_word": 16640,
+              "number": 1293,
+              "punctuation": 4708,
+              "function_word": 9752
+            },
+            "target_type_distribution": {
+              "whitespace": 0.02945230105465005,
+              "content_word": 0.49856184084372,
+              "number": 0.03874041227229147,
+              "punctuation": 0.1410594439117929,
+              "function_word": 0.29218600191754557
+            },
+            "ws_target_rate": 0.02945230105465005,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 983,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.536702378149282,
+            "n_tokens_sampled": 33976
+          }
+        },
+        "gemma-2-2b-it": {
+          "model_id": "google/gemma-2-2b-it",
+          "delta_ws_target_rate": -0.005009,
+          "delta_chars_per_token": 0.36457,
+          "target_type_js_divergence": 0.028672,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 34236,
+            "target_type_counts": {
+              "whitespace": 832,
+              "content_word": 15873,
+              "number": 4,
+              "punctuation": 4723,
+              "function_word": 12804
+            },
+            "target_type_distribution": {
+              "whitespace": 0.024301904428087395,
+              "content_word": 0.4636347704171048,
+              "number": 0.00011683607898118939,
+              "punctuation": 0.13795420025703936,
+              "function_word": 0.37399228881878727
+            },
+            "ws_target_rate": 0.024301904428087395,
+            "whitespace_subtypes": {
+              "plain_space": 0.23197115384615385,
+              "newline": 0.7644230769230769,
+              "multi_space_indentation": 0.003605769230769231,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 193,
+              "newline": 636,
+              "multi_space_indentation": 3,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.192186244115283,
+            "n_tokens_sampled": 34836
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 33537,
+            "target_type_counts": {
+              "whitespace": 983,
+              "content_word": 15811,
+              "number": 2541,
+              "punctuation": 4473,
+              "function_word": 9729
+            },
+            "target_type_distribution": {
+              "whitespace": 0.029310910337835824,
+              "content_word": 0.47144944389778454,
+              "number": 0.07576706324358172,
+              "punctuation": 0.13337507827175954,
+              "function_word": 0.29009750424903835
+            },
+            "ws_target_rate": 0.029310910337835824,
+            "whitespace_subtypes": {
+              "plain_space": 0.9989827060020345,
+              "newline": 0.0,
+              "multi_space_indentation": 0.001017293997965412,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 982,
+              "newline": 0,
+              "multi_space_indentation": 1,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.55675659841228,
+            "n_tokens_sampled": 34137
+          }
+        }
+      },
+      "risk_region_pre_audit": "low",
+      "selection_notes": "small target-mixture and chars/token gaps; mean_delta_ws=-0.0170, mean_delta_chars=+0.2521, mean_js=0.0275",
+      "n_usable_tokenizers": 3
+    },
+    {
+      "pair_id": "CodeSearchNetCode_vs_CodeSearchNetDocs",
+      "R_domain": "CodeSearchNetCode",
+      "N_domain": "CodeSearchNetDocs",
+      "loader_status": "existing_or_new_viable",
+      "dataset_sources": [
+        "CodeSearchNetCode",
+        "CodeSearchNetDocs"
+      ],
+      "filters": {
+        "min_tokens": 30,
+        "max_tokens": 250,
+        "seed": 42
+      },
+      "structural_whitespace_flag": true,
+      "n_matched_R": 200,
+      "n_matched_N": 200,
+      "by_tokenizer": {
+        "Qwen2.5-7B-Instruct": {
+          "model_id": "Qwen/Qwen2.5-7B-Instruct",
+          "delta_ws_target_rate": 0.126193,
+          "delta_chars_per_token": -0.106186,
+          "target_type_js_divergence": 0.047465,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 20676,
+            "target_type_counts": {
+              "whitespace": 2747,
+              "content_word": 11034,
+              "number": 439,
+              "punctuation": 4518,
+              "function_word": 1938
+            },
+            "target_type_distribution": {
+              "whitespace": 0.1328593538402012,
+              "content_word": 0.5336622170632618,
+              "number": 0.02123234668214355,
+              "punctuation": 0.21851421938479396,
+              "function_word": 0.09373186302959953
+            },
+            "ws_target_rate": 0.1328593538402012,
+            "whitespace_subtypes": {
+              "plain_space": 0.056789224608664,
+              "newline": 0.16599927193301783,
+              "multi_space_indentation": 0.7713869676010193,
+              "tab_cr_other": 0.005824535857298871,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 156,
+              "newline": 456,
+              "multi_space_indentation": 2119,
+              "tab_cr_other": 16,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.4590148524158675,
+            "n_tokens_sampled": 21276
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 17250,
+            "target_type_counts": {
+              "whitespace": 115,
+              "content_word": 9482,
+              "number": 549,
+              "punctuation": 3451,
+              "function_word": 3653
+            },
+            "target_type_distribution": {
+              "whitespace": 0.006666666666666667,
+              "content_word": 0.5496811594202898,
+              "number": 0.03182608695652174,
+              "punctuation": 0.20005797101449274,
+              "function_word": 0.211768115942029
+            },
+            "ws_target_rate": 0.006666666666666667,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 115,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.352829131652661,
+            "n_tokens_sampled": 17850
+          }
+        },
+        "Llama-3.2-3B-Instruct": {
+          "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+          "delta_ws_target_rate": 0.126447,
+          "delta_chars_per_token": -0.100017,
+          "target_type_js_divergence": 0.047262,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 20585,
+            "target_type_counts": {
+              "whitespace": 2747,
+              "content_word": 11037,
+              "number": 347,
+              "punctuation": 4516,
+              "function_word": 1938
+            },
+            "target_type_distribution": {
+              "whitespace": 0.13344668447898955,
+              "content_word": 0.5361671119747389,
+              "number": 0.01685693466116104,
+              "punctuation": 0.219383045907214,
+              "function_word": 0.09414622297789653
+            },
+            "ws_target_rate": 0.13344668447898955,
+            "whitespace_subtypes": {
+              "plain_space": 0.056789224608664,
+              "newline": 0.16599927193301783,
+              "multi_space_indentation": 0.7713869676010193,
+              "tab_cr_other": 0.005824535857298871,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 156,
+              "newline": 456,
+              "multi_space_indentation": 2119,
+              "tab_cr_other": 16,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.478168515459052,
+            "n_tokens_sampled": 21185
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 17287,
+            "target_type_counts": {
+              "whitespace": 121,
+              "content_word": 9577,
+              "number": 418,
+              "punctuation": 3479,
+              "function_word": 3692
+            },
+            "target_type_distribution": {
+              "whitespace": 0.006999479377566958,
+              "content_word": 0.554000115693874,
+              "number": 0.02418001966795858,
+              "punctuation": 0.2012494938393012,
+              "function_word": 0.21357089142129923
+            },
+            "ws_target_rate": 0.006999479377566958,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 121,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.378151730306927,
+            "n_tokens_sampled": 17887
+          }
+        },
+        "gemma-2-2b-it": {
+          "model_id": "google/gemma-2-2b-it",
+          "delta_ws_target_rate": 0.17155,
+          "delta_chars_per_token": 0.437544,
+          "target_type_js_divergence": 0.06636,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 22617,
+            "target_type_counts": {
+              "whitespace": 4036,
+              "content_word": 9674,
+              "number": 381,
+              "punctuation": 6664,
+              "function_word": 1862
+            },
+            "target_type_distribution": {
+              "whitespace": 0.17844983861696953,
+              "content_word": 0.4277313525224389,
+              "number": 0.016845735508688155,
+              "punctuation": 0.29464562055091303,
+              "function_word": 0.08232745280099041
+            },
+            "ws_target_rate": 0.17844983861696953,
+            "whitespace_subtypes": {
+              "plain_space": 0.024033696729435085,
+              "newline": 0.4836471754212091,
+              "multi_space_indentation": 0.48810703666997024,
+              "tab_cr_other": 0.00421209117938553,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 97,
+              "newline": 1952,
+              "multi_space_indentation": 1970,
+              "tab_cr_other": 17,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 3.687858035060516,
+            "n_tokens_sampled": 23217
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 18985,
+            "target_type_counts": {
+              "whitespace": 131,
+              "content_word": 9699,
+              "number": 637,
+              "punctuation": 4722,
+              "function_word": 3796
+            },
+            "target_type_distribution": {
+              "whitespace": 0.006900184356070582,
+              "content_word": 0.5108770081643402,
+              "number": 0.033552804845931,
+              "punctuation": 0.24872267579668159,
+              "function_word": 0.19994732683697655
+            },
+            "ws_target_rate": 0.006900184356070582,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 131,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.125402093438856,
+            "n_tokens_sampled": 19585
+          }
+        }
+      },
+      "risk_region_pre_audit": "boundary",
+      "selection_notes": "structural whitespace flag with elevated whitespace or newline/indentation subtype mass; mean_delta_ws=+0.1414, mean_delta_chars=+0.0771, mean_js=0.0537",
+      "n_usable_tokenizers": 3
+    },
+    {
+      "pair_id": "CodeSearchNetCode_vs_AGNews",
+      "R_domain": "CodeSearchNetCode",
+      "N_domain": "AGNews",
+      "loader_status": "existing_or_new_viable",
+      "dataset_sources": [
+        "CodeSearchNetCode",
+        "AGNews"
+      ],
+      "filters": {
+        "min_tokens": 30,
+        "max_tokens": 250,
+        "seed": 42
+      },
+      "structural_whitespace_flag": true,
+      "n_matched_R": 116,
+      "n_matched_N": 116,
+      "by_tokenizer": {
+        "Qwen2.5-7B-Instruct": {
+          "model_id": "Qwen/Qwen2.5-7B-Instruct",
+          "delta_ws_target_rate": 0.109755,
+          "delta_chars_per_token": -0.094926,
+          "target_type_js_divergence": 0.057492,
+          "R": {
+            "n_sequences": 116,
+            "n_target_positions": 7330,
+            "target_type_counts": {
+              "whitespace": 954,
+              "content_word": 3918,
+              "number": 131,
+              "punctuation": 1656,
+              "function_word": 671
+            },
+            "target_type_distribution": {
+              "whitespace": 0.13015006821282402,
+              "content_word": 0.5345156889495225,
+              "number": 0.01787175989085948,
+              "punctuation": 0.22592087312414735,
+              "function_word": 0.09154160982264666
+            },
+            "ws_target_rate": 0.13015006821282402,
+            "whitespace_subtypes": {
+              "plain_space": 0.0429769392033543,
+              "newline": 0.1310272536687631,
+              "multi_space_indentation": 0.8218029350104822,
+              "tab_cr_other": 0.0041928721174004195,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 41,
+              "newline": 125,
+              "multi_space_indentation": 784,
+              "tab_cr_other": 4,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.458452722063037,
+            "n_tokens_sampled": 7678
+          },
+          "N": {
+            "n_sequences": 116,
+            "n_target_positions": 6276,
+            "target_type_counts": {
+              "whitespace": 128,
+              "content_word": 3510,
+              "number": 423,
+              "punctuation": 700,
+              "function_word": 1515
+            },
+            "target_type_distribution": {
+              "whitespace": 0.020395156150414276,
+              "content_word": 0.5592734225621415,
+              "number": 0.06739961759082218,
+              "punctuation": 0.11153601019757807,
+              "function_word": 0.24139579349904397
+            },
+            "ws_target_rate": 0.020395156150414276,
+            "whitespace_subtypes": {
+              "plain_space": 0.984375,
+              "newline": 0.0,
+              "multi_space_indentation": 0.015625,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 126,
+              "newline": 0,
+              "multi_space_indentation": 2,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.363526570048309,
+            "n_tokens_sampled": 6624
+          }
+        },
+        "Llama-3.2-3B-Instruct": {
+          "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+          "delta_ws_target_rate": 0.108188,
+          "delta_chars_per_token": -0.006401,
+          "target_type_js_divergence": 0.052429,
+          "R": {
+            "n_sequences": 108,
+            "n_target_positions": 6674,
+            "target_type_counts": {
+              "whitespace": 870,
+              "content_word": 3588,
+              "number": 99,
+              "punctuation": 1510,
+              "function_word": 607
+            },
+            "target_type_distribution": {
+              "whitespace": 0.13035660773149535,
+              "content_word": 0.5376086305064429,
+              "number": 0.014833682948756368,
+              "punctuation": 0.22625112376385975,
+              "function_word": 0.09094995504944561
+            },
+            "ws_target_rate": 0.13035660773149535,
+            "whitespace_subtypes": {
+              "plain_space": 0.03908045977011494,
+              "newline": 0.12873563218390804,
+              "multi_space_indentation": 0.8275862068965517,
+              "tab_cr_other": 0.004597701149425287,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 34,
+              "newline": 112,
+              "multi_space_indentation": 720,
+              "tab_cr_other": 4,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.478851100314375,
+            "n_tokens_sampled": 6998
+          },
+          "N": {
+            "n_sequences": 108,
+            "n_target_positions": 5774,
+            "target_type_counts": {
+              "whitespace": 128,
+              "content_word": 3298,
+              "number": 214,
+              "punctuation": 678,
+              "function_word": 1456
+            },
+            "target_type_distribution": {
+              "whitespace": 0.02216834083824039,
+              "content_word": 0.5711811569102875,
+              "number": 0.037062694838933145,
+              "punctuation": 0.11742293037755455,
+              "function_word": 0.2521648770349844
+            },
+            "ws_target_rate": 0.02216834083824039,
+            "whitespace_subtypes": {
+              "plain_space": 0.984375,
+              "newline": 0.0,
+              "multi_space_indentation": 0.015625,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 126,
+              "newline": 0,
+              "multi_space_indentation": 2,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.472449983601181,
+            "n_tokens_sampled": 6098
+          }
+        },
+        "gemma-2-2b-it": {
+          "model_id": "google/gemma-2-2b-it",
+          "delta_ws_target_rate": 0.156236,
+          "delta_chars_per_token": 0.657279,
+          "target_type_js_divergence": 0.078507,
+          "R": {
+            "n_sequences": 71,
+            "n_target_positions": 4709,
+            "target_type_counts": {
+              "whitespace": 853,
+              "content_word": 2021,
+              "number": 73,
+              "punctuation": 1391,
+              "function_word": 371
+            },
+            "target_type_distribution": {
+              "whitespace": 0.18114249309832237,
+              "content_word": 0.42917816946273096,
+              "number": 0.015502229772775536,
+              "punctuation": 0.2953918029305585,
+              "function_word": 0.07878530473561265
+            },
+            "ws_target_rate": 0.18114249309832237,
+            "whitespace_subtypes": {
+              "plain_space": 0.022274325908558032,
+              "newline": 0.4876905041031653,
+              "multi_space_indentation": 0.4900351699882767,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 19,
+              "newline": 416,
+              "multi_space_indentation": 418,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 3.625558715969118,
+            "n_tokens_sampled": 4922
+          },
+          "N": {
+            "n_sequences": 71,
+            "n_target_positions": 4256,
+            "target_type_counts": {
+              "whitespace": 106,
+              "content_word": 2183,
+              "number": 323,
+              "punctuation": 642,
+              "function_word": 1002
+            },
+            "target_type_distribution": {
+              "whitespace": 0.024906015037593984,
+              "content_word": 0.5129229323308271,
+              "number": 0.07589285714285714,
+              "punctuation": 0.15084586466165414,
+              "function_word": 0.23543233082706766
+            },
+            "ws_target_rate": 0.024906015037593984,
+            "whitespace_subtypes": {
+              "plain_space": 0.5283018867924528,
+              "newline": 0.0,
+              "multi_space_indentation": 0.4716981132075472,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 56,
+              "newline": 0,
+              "multi_space_indentation": 50,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.282837323786082,
+            "n_tokens_sampled": 4469
+          }
+        }
+      },
+      "risk_region_pre_audit": "boundary",
+      "selection_notes": "structural whitespace flag with elevated whitespace or newline/indentation subtype mass; mean_delta_ws=+0.1247, mean_delta_chars=+0.1853, mean_js=0.0628",
+      "n_usable_tokenizers": 3
+    },
+    {
+      "pair_id": "CodeSearchNetDocs_vs_Wikitext",
+      "R_domain": "CodeSearchNetDocs",
+      "N_domain": "Wikitext",
+      "loader_status": "existing_or_new_viable",
+      "dataset_sources": [
+        "CodeSearchNetDocs",
+        "Wikitext"
+      ],
+      "filters": {
+        "min_tokens": 30,
+        "max_tokens": 250,
+        "seed": 42
+      },
+      "structural_whitespace_flag": false,
+      "n_matched_R": 200,
+      "n_matched_N": 200,
+      "by_tokenizer": {
+        "Qwen2.5-7B-Instruct": {
+          "model_id": "Qwen/Qwen2.5-7B-Instruct",
+          "delta_ws_target_rate": -0.020927,
+          "delta_chars_per_token": 0.103294,
+          "target_type_js_divergence": 0.01455,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 16010,
+            "target_type_counts": {
+              "whitespace": 107,
+              "content_word": 8818,
+              "number": 523,
+              "punctuation": 3213,
+              "function_word": 3349
+            },
+            "target_type_distribution": {
+              "whitespace": 0.0066833229231730166,
+              "content_word": 0.5507807620237352,
+              "number": 0.03266708307307933,
+              "punctuation": 0.20068707058088694,
+              "function_word": 0.20918176139912556
+            },
+            "ws_target_rate": 0.0066833229231730166,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 107,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.321372667068031,
+            "n_tokens_sampled": 16610
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 23035,
+            "target_type_counts": {
+              "whitespace": 636,
+              "content_word": 11277,
+              "number": 1661,
+              "punctuation": 2996,
+              "function_word": 6465
+            },
+            "target_type_distribution": {
+              "whitespace": 0.027610158454525722,
+              "content_word": 0.4895593661818971,
+              "number": 0.07210766225309312,
+              "punctuation": 0.1300629476883004,
+              "function_word": 0.28065986542218363
+            },
+            "ws_target_rate": 0.027610158454525722,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 636,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.4246668077004445,
+            "n_tokens_sampled": 23635
+          }
+        },
+        "Llama-3.2-3B-Instruct": {
+          "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+          "delta_ws_target_rate": -0.024234,
+          "delta_chars_per_token": 0.195606,
+          "target_type_js_divergence": 0.012394,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 15987,
+            "target_type_counts": {
+              "whitespace": 110,
+              "content_word": 8883,
+              "number": 384,
+              "punctuation": 3234,
+              "function_word": 3376
+            },
+            "target_type_distribution": {
+              "whitespace": 0.006880590479764809,
+              "content_word": 0.55563895665228,
+              "number": 0.024019515856633516,
+              "punctuation": 0.2022893601050854,
+              "function_word": 0.2111715769062363
+            },
+            "ws_target_rate": 0.006880590479764809,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 110,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.35787062157111,
+            "n_tokens_sampled": 16587
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 22915,
+            "target_type_counts": {
+              "whitespace": 713,
+              "content_word": 11519,
+              "number": 951,
+              "punctuation": 3106,
+              "function_word": 6626
+            },
+            "target_type_distribution": {
+              "whitespace": 0.031114990181104082,
+              "content_word": 0.5026838315513855,
+              "number": 0.041501200087279075,
+              "punctuation": 0.13554440322932576,
+              "function_word": 0.28915557495090555
+            },
+            "ws_target_rate": 0.031114990181104082,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 713,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.55347650435892,
+            "n_tokens_sampled": 23515
+          }
+        },
+        "gemma-2-2b-it": {
+          "model_id": "google/gemma-2-2b-it",
+          "delta_ws_target_rate": -0.023455,
+          "delta_chars_per_token": 0.445189,
+          "target_type_js_divergence": 0.022539,
+          "R": {
+            "n_sequences": 200,
+            "n_target_positions": 16843,
+            "target_type_counts": {
+              "whitespace": 115,
+              "content_word": 8628,
+              "number": 574,
+              "punctuation": 4143,
+              "function_word": 3383
+            },
+            "target_type_distribution": {
+              "whitespace": 0.006827762275129134,
+              "content_word": 0.5122602861722971,
+              "number": 0.034079439529774984,
+              "punctuation": 0.24597755744226088,
+              "function_word": 0.2008549545805379
+            },
+            "ws_target_rate": 0.006827762275129134,
+            "whitespace_subtypes": {
+              "plain_space": 1.0,
+              "newline": 0.0,
+              "multi_space_indentation": 0.0,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 115,
+              "newline": 0,
+              "multi_space_indentation": 0,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.154904546236312,
+            "n_tokens_sampled": 17443
+          },
+          "N": {
+            "n_sequences": 200,
+            "n_target_positions": 22818,
+            "target_type_counts": {
+              "whitespace": 691,
+              "content_word": 10818,
+              "number": 1811,
+              "punctuation": 2910,
+              "function_word": 6588
+            },
+            "target_type_distribution": {
+              "whitespace": 0.0302831098255763,
+              "content_word": 0.4740993952143045,
+              "number": 0.07936716627224122,
+              "punctuation": 0.12753089666053116,
+              "function_word": 0.28871943202734685
+            },
+            "ws_target_rate": 0.0302831098255763,
+            "whitespace_subtypes": {
+              "plain_space": 0.9985528219971056,
+              "newline": 0.0,
+              "multi_space_indentation": 0.001447178002894356,
+              "tab_cr_other": 0.0,
+              "other_whitespace": 0.0
+            },
+            "whitespace_subtype_counts": {
+              "plain_space": 690,
+              "newline": 0,
+              "multi_space_indentation": 1,
+              "tab_cr_other": 0,
+              "other_whitespace": 0
+            },
+            "mean_chars_per_token": 4.600093944828764,
+            "n_tokens_sampled": 23418
+          }
+        }
+      },
+      "risk_region_pre_audit": "ambiguous",
+      "selection_notes": "weak or inconsistent tokenizer-side signal; mean_delta_ws=-0.0229, mean_delta_chars=+0.2480, mean_js=0.0165",
+      "n_usable_tokenizers": 3
+    }
+  ],
+  "notes": [
+    "CPU-only tokenizer/target-mixture scan; no intervention outcomes inspected.",
+    "Risk regions are preregistration aids, not final audit outcomes."
+  ]
+}

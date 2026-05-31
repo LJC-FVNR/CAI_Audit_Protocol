@@ -1,0 +1,110 @@
+{
+  "created_utc": "2026-04-30T04:58:47.403300+00:00",
+  "selection_locked": true,
+  "source_scan": "paper_core/r2_domain_pair_candidate_scan.json",
+  "selection_rule": "Selection frozen after CPU-only tokenizer scan and before any held-out intervention outcomes. The set covers high, low, boundary, and ambiguous risk regions and includes new SQuAD/TinyStories/CodeSearchNet documentation clusters.",
+  "anchor_model": "Qwen/Qwen2.5-7B-Instruct",
+  "fallback_model_if_anchor_unavailable_before_intervention": "google/gemma-2-2b-it",
+  "target_sequences_per_side": 200,
+  "horizon": 3,
+  "operator_cells_to_run": [
+    "H3 mean-blend pooled CAI",
+    "H3 mean-blend conditional CAI by target type",
+    "H3 whitespace-excluded and reference-reweighted estimates",
+    "H1 mild-resample whitespace and content cells for audit I"
+  ],
+  "selected_pairs": [
+    {
+      "pair_id": "GSM8K_vs_TinyStories",
+      "R_domain": "GSM8K",
+      "N_domain": "TinyStories",
+      "predicted_region": "high",
+      "structural_whitespace_flag": false,
+      "selection_rationale": "Predicted high-risk prose pair. Keeps GSM8K answer-format pressure but uses a narrative reference rather than Wikitext, testing whether the high-risk pattern is Wikitext-specific.",
+      "scan_summary": {
+        "n_usable_tokenizers": 3,
+        "mean_delta_ws_target_rate": 0.073899,
+        "mean_delta_chars_per_token": 0.805161,
+        "mean_target_type_js_divergence": 0.095188
+      },
+      "tokenizer_side_reason": "large positive whitespace-rate and chars/token gaps in a prose pair; mean_delta_ws=+0.0739, mean_delta_chars=+0.8052, mean_js=0.0952"
+    },
+    {
+      "pair_id": "SQuAD_vs_AGNews",
+      "R_domain": "SQuAD",
+      "N_domain": "AGNews",
+      "predicted_region": "low",
+      "structural_whitespace_flag": false,
+      "selection_rationale": "Predicted low-risk QA/news pair using a new QA loader independent of HotpotQA. Tests whether low target-mixture asymmetry yields weak audit risk.",
+      "scan_summary": {
+        "n_usable_tokenizers": 3,
+        "mean_delta_ws_target_rate": 0.007691,
+        "mean_delta_chars_per_token": 0.327602,
+        "mean_target_type_js_divergence": 0.007369
+      },
+      "tokenizer_side_reason": "small target-mixture and chars/token gaps; mean_delta_ws=+0.0077, mean_delta_chars=+0.3276, mean_js=0.0074"
+    },
+    {
+      "pair_id": "AGNews_vs_Wikitext",
+      "R_domain": "AGNews",
+      "N_domain": "Wikitext",
+      "predicted_region": "low",
+      "structural_whitespace_flag": false,
+      "selection_rationale": "Predicted low-risk non-reasoning prose/prose baseline. This is a cheap sanity pair where a large whitespace artifact would be surprising.",
+      "scan_summary": {
+        "n_usable_tokenizers": 3,
+        "mean_delta_ws_target_rate": -0.009927,
+        "mean_delta_chars_per_token": 0.005537,
+        "mean_target_type_js_divergence": 0.003622
+      },
+      "tokenizer_side_reason": "small target-mixture and chars/token gaps; mean_delta_ws=-0.0099, mean_delta_chars=+0.0055, mean_js=0.0036"
+    },
+    {
+      "pair_id": "CodeSearchNetCode_vs_CodeSearchNetDocs",
+      "R_domain": "CodeSearchNetCode",
+      "N_domain": "CodeSearchNetDocs",
+      "predicted_region": "boundary",
+      "structural_whitespace_flag": true,
+      "selection_rationale": "Predicted structural boundary pair from the same source family. Tests whether code whitespace remains boundary-like when compared to code documentation.",
+      "scan_summary": {
+        "n_usable_tokenizers": 3,
+        "mean_delta_ws_target_rate": 0.141397,
+        "mean_delta_chars_per_token": 0.077114,
+        "mean_target_type_js_divergence": 0.053696
+      },
+      "tokenizer_side_reason": "structural whitespace flag with elevated whitespace or newline/indentation subtype mass; mean_delta_ws=+0.1414, mean_delta_chars=+0.0771, mean_js=0.0537"
+    },
+    {
+      "pair_id": "TinyStories_vs_AGNews",
+      "R_domain": "TinyStories",
+      "N_domain": "AGNews",
+      "predicted_region": "ambiguous",
+      "structural_whitespace_flag": false,
+      "selection_rationale": "Predicted ambiguous natural-language pair. Included as a stress test rather than a binary success case.",
+      "scan_summary": {
+        "n_usable_tokenizers": 3,
+        "mean_delta_ws_target_rate": -0.020189,
+        "mean_delta_chars_per_token": -0.038263,
+        "mean_target_type_js_divergence": 0.037435
+      },
+      "tokenizer_side_reason": "weak or inconsistent tokenizer-side signal; mean_delta_ws=-0.0202, mean_delta_chars=-0.0383, mean_js=0.0374"
+    }
+  ],
+  "region_counts": {
+    "high": 1,
+    "low": 2,
+    "boundary": 1,
+    "ambiguous": 1
+  },
+  "success_criteria": [
+    "At least four selected pairs produce complete H3 mean-blend decomposition and H1 mild-resample audit cells.",
+    "At least one high-risk prose pair, one low-risk prose pair, and one structural boundary pair are reported.",
+    "All selected pairs are reported, including ambiguous or failed outcomes.",
+    "Domain-pair-level prediction table is primary; row-level correlations are secondary if used at all."
+  ],
+  "anti_p_hacking_notes": [
+    "Do not inspect intervention outcomes before this file exists.",
+    "Do not move pairs between risk regions after seeing audit I.",
+    "Do not replace an anchor-model miss with second-model replication as selection repair."
+  ]
+}

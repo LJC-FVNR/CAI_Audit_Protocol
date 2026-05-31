@@ -1,0 +1,95 @@
+{
+  "analysis_source": "mild-resample support rows / extension resampling / H=1 target-type resampling / effect-size diagnostics / Llama-family validation",
+  "description": "Separate H1 mild-resample content-token residual used as calibration evidence, not as a cleaned-up H3 mean-blend aggregate. Four canonical effect-size rows have Cohen's d ~ 0.34-0.39. A fifth same-protocol same-protocol top-1 cell is positive and retained as supporting evidence, but is not part of the canonical effect-size count because no matching Cohen's d export exists.",
+  "scope_note": "The absolute top-1 CAI is modest (~0.009-0.012). The residual is reported to show that the audit is selective rather than to establish a standalone mechanism.",
+  "operator": "mild-resampling at early band, alpha=0.2",
+  "metric": "H1 content-token CAI and Cohen's d (per-sequence degradation)",
+  "canonical_effect_size_count": "4/4",
+  "supporting_same_protocol_count_without_d": "5/5",
+  "by_model": {
+    "Qwen2.5-7B-Instruct": {
+      "cai": 0.0107,
+      "cohens_d": 0.3507,
+      "relative_pct": 1.22,
+      "n_R": 200,
+      "n_N": 200,
+      "pass": true
+    },
+    "Llama-3.2-3B-Instruct": {
+      "cai": 0.0117,
+      "cohens_d": 0.3898,
+      "relative_pct": 1.89,
+      "n_R": 200,
+      "n_N": 200,
+      "pass": true
+    },
+    "gemma-2-2b-it": {
+      "cai": 0.0091,
+      "cohens_d": 0.3407,
+      "relative_pct": 1.51,
+      "n_R": 200,
+      "n_N": 200,
+      "pass": true
+    },
+    "Hermes-3-Llama-3.1-8B": {
+      "cai": 0.0103,
+      "cohens_d": 0.337,
+      "relative_pct": 1.64,
+      "n_R": 200,
+      "n_N": 200,
+      "pass": true
+    }
+  },
+  "supporting_same_protocol_rows": {
+    "Qwen2.5-7B-Instruct": {
+      "cai": 0.0103,
+      "ci": [
+        0.005,
+        0.0149
+      ],
+      "n_R": 250,
+      "n_N": 250,
+      "pass": true
+    },
+    "Llama-3.2-3B-Instruct": {
+      "cai": 0.0142,
+      "ci": [
+        0.0089,
+        0.0193
+      ],
+      "n_R": 250,
+      "n_N": 250,
+      "pass": true
+    },
+    "gemma-2-2b-it": {
+      "cai": 0.0086,
+      "ci": [
+        0.0044,
+        0.0135
+      ],
+      "n_R": 250,
+      "n_N": 250,
+      "pass": true
+    },
+    "OLMo-2-1124-7B-Instruct": {
+      "cai": 0.0148,
+      "ci": [
+        0.0092,
+        0.0207
+      ],
+      "n_R": 250,
+      "n_N": 250,
+      "pass": true
+    },
+    "Qwen3-1.7B": {
+      "cai": 0.0125,
+      "ci": [
+        0.0076,
+        0.0172
+      ],
+      "n_R": 250,
+      "n_N": 250,
+      "pass": true
+    }
+  }
+}

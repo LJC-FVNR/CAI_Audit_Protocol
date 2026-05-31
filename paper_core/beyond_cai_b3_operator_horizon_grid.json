@@ -1,0 +1,63 @@
+{
+  "created_utc": "2026-04-30T07:26:46.591701+00:00",
+  "analysis": "operator_horizon_target_type_grid",
+  "source": "paper_core/p1_scope_checks.json:operator_horizon_target_grid",
+  "status": "scope_check_from_released_artifacts",
+  "description": "Operator x horizon x target-type grid for GSM8K/Wikitext. This is mined from existing target-type decomposition/effect-size diagnostics artifacts rather than a new joint bootstrap, so it supports appendix robustness but should not be treated as the same evidential level as B1/B2/B4.",
+  "grid": {
+    "domain_pair": "GSM8K_vs_Wikitext",
+    "metric": "top-1 CAI",
+    "notes": "Mean-blend cells come from results/raw/h3_target_type_decomposition/*_results.json target-type decomposition_token_decomposition. Mild-resample cells come from results/raw/h1_content_effect/*_y2_effect_size.json mild_resampling_cai. Sample sizes differ by source export, so this is a scope-check grid rather than a new joint bootstrap.",
+    "rows": [
+      {
+        "model": "Qwen2.5-7B-Instruct",
+        "operator": "mean-blend",
+        "H1_ws": -0.149,
+        "H1_content": -0.093,
+        "H3_ws": 0.518,
+        "H3_content": -0.008
+      },
+      {
+        "model": "Qwen2.5-7B-Instruct",
+        "operator": "mild-resample",
+        "H1_ws": -0.001,
+        "H1_content": 0.011,
+        "H3_ws": -0.013,
+        "H3_content": -0.001
+      },
+      {
+        "model": "Llama-3.2-3B-Instruct",
+        "operator": "mean-blend",
+        "H1_ws": 0.208,
+        "H1_content": -0.206,
+        "H3_ws": 0.821,
+        "H3_content": -0.008
+      },
+      {
+        "model": "Llama-3.2-3B-Instruct",
+        "operator": "mild-resample",
+        "H1_ws": -0.004,
+        "H1_content": 0.012,
+        "H3_ws": -0.009,
+        "H3_content": -0.0001
+      },
+      {
+        "model": "gemma-2-2b-it",
+        "operator": "mean-blend",
+        "H1_ws": 0.231,
+        "H1_content": -0.116,
+        "H3_ws": 0.715,
+        "H3_content": -0.002
+      },
+      {
+        "model": "gemma-2-2b-it",
+        "operator": "mild-resample",
+        "H1_ws": -0.004,
+        "H1_content": 0.009,
+        "H3_ws": 0.014,
+        "H3_content": -0.001
+      }
+    ]
+  },
+  "interpretation": "Mean-blend H3 is the concentrated whitespace artifact cell; mild-resample H3 is near zero; mild-resample H1 content is a separate calibration cell."
+}

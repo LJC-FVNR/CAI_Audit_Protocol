@@ -1,0 +1,195 @@
+{
+  "created_utc": "2026-04-30T05:14:52.100603+00:00",
+  "selection_source": "paper_core/r2_domain_pair_preregistered_selection.json",
+  "candidate_scan_source": "paper_core/r2_domain_pair_candidate_scan.json",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "n_sequences_per_side_requested": 200,
+  "heldout_pair_results": [
+    {
+      "pair_id": "GSM8K_vs_TinyStories",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "predicted_region": "high",
+      "pooled_H3_mean_blend_CAI": 0.025397,
+      "H3_mean_blend_by_target_type": {
+        "whitespace": 0.648025,
+        "content_word": -0.003506,
+        "number": null,
+        "punctuation": -0.060913,
+        "function_word": -0.056712
+      },
+      "whitespace_excluded": -0.029086,
+      "reference_reweighted": -0.027234,
+      "mixture_source": "Tokenizer-scan candidate scan target-type distributions",
+      "audit_I": 0.657895,
+      "audit_I_ci": [
+        0.625214,
+        0.687412
+      ],
+      "audit_I_p_display": "<5e-04",
+      "audit_I_components": {
+        "mb_h3_ws": 0.65862,
+        "mb_h3_content": -0.003506,
+        "rs_h1_ws": 0.004098,
+        "rs_h1_content": -0.000133
+      },
+      "quick_interaction_test": {
+        "I": 0.650367,
+        "p": 0.0
+      },
+      "n_R": 200,
+      "n_N": 200,
+      "observed_region": "high",
+      "prediction_result": "match",
+      "interpretation": "observed=high, predicted=high, I=+0.6579"
+    },
+    {
+      "pair_id": "SQuAD_vs_AGNews",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "predicted_region": "low",
+      "pooled_H3_mean_blend_CAI": 0.0245,
+      "H3_mean_blend_by_target_type": {
+        "whitespace": -0.205128,
+        "content_word": 0.00731,
+        "number": -0.028259,
+        "punctuation": 0.085593,
+        "function_word": 0.039027
+      },
+      "whitespace_excluded": 0.022075,
+      "reference_reweighted": 0.019169,
+      "mixture_source": "Tokenizer-scan candidate scan target-type distributions",
+      "audit_I": 0.05731,
+      "audit_I_ci": [
+        -0.13019,
+        0.228677
+      ],
+      "audit_I_p_display": "0.2790",
+      "audit_I_components": {
+        "mb_h3_ws": 0.082464,
+        "mb_h3_content": 0.00731,
+        "rs_h1_ws": 0.021105,
+        "rs_h1_content": 0.003261
+      },
+      "quick_interaction_test": {
+        "I": -0.2861,
+        "p": 1.0
+      },
+      "n_R": 118,
+      "n_N": 118,
+      "observed_region": "low",
+      "prediction_result": "match",
+      "interpretation": "observed=low, predicted=low, I=+0.0573"
+    },
+    {
+      "pair_id": "AGNews_vs_Wikitext",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "predicted_region": "low",
+      "pooled_H3_mean_blend_CAI": -0.019186,
+      "H3_mean_blend_by_target_type": {
+        "whitespace": 0.112121,
+        "content_word": -0.008703,
+        "number": -0.011494,
+        "punctuation": -0.075106,
+        "function_word": -0.013156
+      },
+      "whitespace_excluded": -0.01738,
+      "reference_reweighted": -0.016728,
+      "mixture_source": "Tokenizer-scan candidate scan target-type distributions",
+      "audit_I": 0.038076,
+      "audit_I_ci": [
+        -0.13084,
+        0.210389
+      ],
+      "audit_I_p_display": "0.3315",
+      "audit_I_components": {
+        "mb_h3_ws": 0.063064,
+        "mb_h3_content": -0.008703,
+        "rs_h1_ws": 0.037037,
+        "rs_h1_content": 0.003346
+      },
+      "quick_interaction_test": {
+        "I": 0.074928,
+        "p": 0.0
+      },
+      "n_R": 82,
+      "n_N": 82,
+      "observed_region": "low",
+      "prediction_result": "match",
+      "interpretation": "observed=low, predicted=low, I=+0.0381"
+    },
+    {
+      "pair_id": "CodeSearchNetCode_vs_CodeSearchNetDocs",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "predicted_region": "boundary",
+      "pooled_H3_mean_blend_CAI": -0.005127,
+      "H3_mean_blend_by_target_type": {
+        "whitespace": 0.02195,
+        "content_word": -0.002984,
+        "number": -0.000544,
+        "punctuation": -0.057145,
+        "function_word": -0.029041
+      },
+      "whitespace_excluded": -0.019389,
+      "reference_reweighted": -0.019093,
+      "mixture_source": "Tokenizer-scan candidate scan target-type distributions",
+      "audit_I": 0.040419,
+      "audit_I_ci": [
+        -0.057532,
+        0.13824
+      ],
+      "audit_I_p_display": "0.2030",
+      "audit_I_components": {
+        "mb_h3_ws": 0.032917,
+        "mb_h3_content": -0.002984,
+        "rs_h1_ws": -0.006546,
+        "rs_h1_content": -0.002028
+      },
+      "quick_interaction_test": {
+        "I": 0.040602,
+        "p": 0.0
+      },
+      "n_R": 200,
+      "n_N": 200,
+      "observed_region": "boundary",
+      "prediction_result": "not_scored_boundary",
+      "interpretation": "structural pair produced mixed or attenuated audit outcome"
+    },
+    {
+      "pair_id": "TinyStories_vs_AGNews",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "predicted_region": "ambiguous",
+      "pooled_H3_mean_blend_CAI": 0.00992,
+      "H3_mean_blend_by_target_type": {
+        "whitespace": -0.374635,
+        "content_word": 0.002565,
+        "number": null,
+        "punctuation": 0.03263,
+        "function_word": 0.039187
+      },
+      "whitespace_excluded": 0.020508,
+      "reference_reweighted": 0.002514,
+      "mixture_source": "Tokenizer-scan candidate scan target-type distributions",
+      "audit_I": -0.358282,
+      "audit_I_ci": [
+        -0.435682,
+        -0.281649
+      ],
+      "audit_I_p_display": "1.0000",
+      "audit_I_components": {
+        "mb_h3_ws": -0.37823,
+        "mb_h3_content": 0.002565,
+        "rs_h1_ws": -0.022833,
+        "rs_h1_content": -0.000321
+      },
+      "quick_interaction_test": {
+        "I": -0.353485,
+        "p": 1.0
+      },
+      "n_R": 200,
+      "n_N": 200,
+      "observed_region": "medium",
+      "prediction_result": "not_scored_boundary",
+      "interpretation": "observed=medium, predicted=ambiguous, I=-0.3583"
+    }
+  ],
+  "domain_pair_level_note": "These rows are held-out domain-pair outcomes selected from CPU-only tokenizer features before intervention runs."
+}

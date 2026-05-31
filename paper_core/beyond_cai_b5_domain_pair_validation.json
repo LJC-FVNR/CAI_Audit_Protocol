@@ -1,0 +1,124 @@
+{
+  "created_utc": "2026-04-30T07:26:11.253394+00:00",
+  "analysis": "extra_domain_pair_validation",
+  "source": "paper_core/r2_heldout_domain_pair_audit.json",
+  "description": "Held-out domain-pair validation for the beyond-CAI audit framing. Selection was frozen from tokenizer-only scans before intervention outcomes.",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "n_rows": 5,
+  "regions": [
+    "ambiguous",
+    "boundary",
+    "high",
+    "low"
+  ],
+  "prediction_matches": 3,
+  "rows": [
+    {
+      "pair_id": "GSM8K_vs_TinyStories",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "predicted_region": "high",
+      "observed_region": "high",
+      "prediction_result": "match",
+      "pooled_H3_mean_blend_CAI": 0.025397,
+      "H3_whitespace_CAI": 0.648025,
+      "H3_content_word_CAI": -0.003506,
+      "whitespace_excluded": -0.029086,
+      "reference_reweighted": -0.027234,
+      "audit_I": 0.657895,
+      "audit_I_ci": [
+        0.625214,
+        0.687412
+      ],
+      "audit_I_p_display": "<5e-04",
+      "n_R": 200,
+      "n_N": 200,
+      "interpretation": "observed=high, predicted=high, I=+0.6579"
+    },
+    {
+      "pair_id": "SQuAD_vs_AGNews",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "predicted_region": "low",
+      "observed_region": "low",
+      "prediction_result": "match",
+      "pooled_H3_mean_blend_CAI": 0.0245,
+      "H3_whitespace_CAI": -0.205128,
+      "H3_content_word_CAI": 0.00731,
+      "whitespace_excluded": 0.022075,
+      "reference_reweighted": 0.019169,
+      "audit_I": 0.05731,
+      "audit_I_ci": [
+        -0.13019,
+        0.228677
+      ],
+      "audit_I_p_display": "0.2790",
+      "n_R": 118,
+      "n_N": 118,
+      "interpretation": "observed=low, predicted=low, I=+0.0573"
+    },
+    {
+      "pair_id": "AGNews_vs_Wikitext",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "predicted_region": "low",
+      "observed_region": "low",
+      "prediction_result": "match",
+      "pooled_H3_mean_blend_CAI": -0.019186,
+      "H3_whitespace_CAI": 0.112121,
+      "H3_content_word_CAI": -0.008703,
+      "whitespace_excluded": -0.01738,
+      "reference_reweighted": -0.016728,
+      "audit_I": 0.038076,
+      "audit_I_ci": [
+        -0.13084,
+        0.210389
+      ],
+      "audit_I_p_display": "0.3315",
+      "n_R": 82,
+      "n_N": 82,
+      "interpretation": "observed=low, predicted=low, I=+0.0381"
+    },
+    {
+      "pair_id": "CodeSearchNetCode_vs_CodeSearchNetDocs",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "predicted_region": "boundary",
+      "observed_region": "boundary",
+      "prediction_result": "not_scored_boundary",
+      "pooled_H3_mean_blend_CAI": -0.005127,
+      "H3_whitespace_CAI": 0.02195,
+      "H3_content_word_CAI": -0.002984,
+      "whitespace_excluded": -0.019389,
+      "reference_reweighted": -0.019093,
+      "audit_I": 0.040419,
+      "audit_I_ci": [
+        -0.057532,
+        0.13824
+      ],
+      "audit_I_p_display": "0.2030",
+      "n_R": 200,
+      "n_N": 200,
+      "interpretation": "structural pair produced mixed or attenuated audit outcome"
+    },
+    {
+      "pair_id": "TinyStories_vs_AGNews",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "predicted_region": "ambiguous",
+      "observed_region": "medium",
+      "prediction_result": "not_scored_boundary",
+      "pooled_H3_mean_blend_CAI": 0.00992,
+      "H3_whitespace_CAI": -0.374635,
+      "H3_content_word_CAI": 0.002565,
+      "whitespace_excluded": 0.020508,
+      "reference_reweighted": 0.002514,
+      "audit_I": -0.358282,
+      "audit_I_ci": [
+        -0.435682,
+        -0.281649
+      ],
+      "audit_I_p_display": "1.0000",
+      "n_R": 200,
+      "n_N": 200,
+      "interpretation": "observed=medium, predicted=ambiguous, I=-0.3583"
+    }
+  ],
+  "gate_interpretation": "G4 passes if the table contains at least one high-risk prose pair, one low-risk prose pair, and one structural boundary pair with reported outcomes.",
+  "G4_pass": true
+}

@@ -1,0 +1,181 @@
+{
+  "source": "CPU tokenization-only extension for HotpotQA/AGNews and code/Wikitext; reuses the released target-type token classifier.",
+  "horizon": 3,
+  "definition": "delta_ws_target_rate = P_R(target is whitespace) - P_N(target is whitespace) with targets at position t+H=t+3, same convention as paper_core/r1_target_type_decomposition.json.",
+  "by_pair": {
+    "code_vs_Wikitext": {
+      "Qwen2.5-7B-Instruct": {
+        "horizon": 3,
+        "n_seqs_R": 200,
+        "n_seqs_N": 200,
+        "R": {
+          "ws_target_rate": 0.13193461191916592,
+          "n_target_positions": 23307,
+          "mean_chars_per_token": 4.472790396118292,
+          "n_tokens_sampled": 23907
+        },
+        "N": {
+          "ws_target_rate": 0.02768205835056283,
+          "n_target_positions": 26118,
+          "mean_chars_per_token": 4.4132420091324205,
+          "n_tokens_sampled": 26718
+        },
+        "delta_ws_target_rate": 0.104253,
+        "delta_chars_per_token": -0.059548,
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "tokenizer_family": "Qwen"
+      },
+      "Llama-3.2-3B-Instruct": {
+        "horizon": 3,
+        "n_seqs_R": 200,
+        "n_seqs_N": 200,
+        "R": {
+          "ws_target_rate": 0.13315019101171824,
+          "n_target_positions": 23297,
+          "mean_chars_per_token": 4.49089843913462,
+          "n_tokens_sampled": 23897
+        },
+        "N": {
+          "ws_target_rate": 0.030587511061521296,
+          "n_target_positions": 25991,
+          "mean_chars_per_token": 4.478846226166748,
+          "n_tokens_sampled": 26591
+        },
+        "delta_ws_target_rate": 0.102563,
+        "delta_chars_per_token": -0.012052,
+        "model": "meta-llama/Llama-3.2-3B-Instruct",
+        "tokenizer_family": "Llama"
+      },
+      "gemma-2-2b-it": {
+        "horizon": 3,
+        "n_seqs_R": 200,
+        "n_seqs_N": 200,
+        "R": {
+          "ws_target_rate": 0.17858694364361596,
+          "n_target_positions": 25321,
+          "mean_chars_per_token": 3.6877435284132556,
+          "n_tokens_sampled": 25921
+        },
+        "N": {
+          "ws_target_rate": 0.028121230398069963,
+          "n_target_positions": 26528,
+          "mean_chars_per_token": 4.6088543202595105,
+          "n_tokens_sampled": 27128
+        },
+        "delta_ws_target_rate": 0.150466,
+        "delta_chars_per_token": 0.921111,
+        "model": "google/gemma-2-2b-it",
+        "tokenizer_family": "Gemma"
+      }
+    },
+    "HotpotQA_vs_AGNews": {
+      "Qwen2.5-7B-Instruct": {
+        "horizon": 3,
+        "n_seqs_R": 146,
+        "n_seqs_N": 146,
+        "R": {
+          "ws_target_rate": 0.030057004664017964,
+          "n_target_positions": 5789,
+          "mean_chars_per_token": 4.240404689256464,
+          "n_tokens_sampled": 6227
+        },
+        "N": {
+          "ws_target_rate": 0.016710916757769794,
+          "n_target_positions": 6403,
+          "mean_chars_per_token": 4.674316620377138,
+          "n_tokens_sampled": 6841
+        },
+        "delta_ws_target_rate": 0.013346,
+        "delta_chars_per_token": 0.433912,
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "tokenizer_family": "Qwen"
+      },
+      "Llama-3.2-3B-Instruct": {
+        "horizon": 3,
+        "n_seqs_R": 135,
+        "n_seqs_N": 135,
+        "R": {
+          "ws_target_rate": 0.02923538230884558,
+          "n_target_positions": 5336,
+          "mean_chars_per_token": 4.451315101898624,
+          "n_tokens_sampled": 5741
+        },
+        "N": {
+          "ws_target_rate": 0.018101092896174863,
+          "n_target_positions": 5856,
+          "mean_chars_per_token": 4.671458233509024,
+          "n_tokens_sampled": 6261
+        },
+        "delta_ws_target_rate": 0.011134,
+        "delta_chars_per_token": 0.220143,
+        "model": "meta-llama/Llama-3.2-3B-Instruct",
+        "tokenizer_family": "Llama"
+      },
+      "gemma-2-2b-it": {
+        "horizon": 3,
+        "n_seqs_R": 161,
+        "n_seqs_N": 161,
+        "R": {
+          "ws_target_rate": 0.05648163133193073,
+          "n_target_positions": 6179,
+          "mean_chars_per_token": 4.242719903932753,
+          "n_tokens_sampled": 6662
+        },
+        "N": {
+          "ws_target_rate": 0.017266187050359712,
+          "n_target_positions": 6950,
+          "mean_chars_per_token": 4.735369299071707,
+          "n_tokens_sampled": 7433
+        },
+        "delta_ws_target_rate": 0.039215,
+        "delta_chars_per_token": 0.492649,
+        "model": "google/gemma-2-2b-it",
+        "tokenizer_family": "Gemma"
+      }
+    },
+    "GSM8K_vs_Wikitext": {
+      "gemma-2-9b-it": {
+        "horizon": 3,
+        "n_seqs_R": 200,
+        "n_seqs_N": 200,
+        "R": {
+          "ws_target_rate": 0.08130775225442535,
+          "n_target_positions": 26947,
+          "mean_chars_per_token": 3.346026790576106,
+          "n_tokens_sampled": 27547
+        },
+        "N": {
+          "ws_target_rate": 0.02862373692919762,
+          "n_target_positions": 28403,
+          "mean_chars_per_token": 4.607040650967141,
+          "n_tokens_sampled": 29003
+        },
+        "delta_ws_target_rate": 0.052684,
+        "delta_chars_per_token": 1.261014,
+        "model": "google/gemma-2-9b-it",
+        "tokenizer_family": "Gemma"
+      },
+      "Hermes-3-Llama-3.1-8B": {
+        "horizon": 3,
+        "n_seqs_R": 200,
+        "n_seqs_N": 200,
+        "R": {
+          "ws_target_rate": 0.09449137129693247,
+          "n_target_positions": 24743,
+          "mean_chars_per_token": 3.6596298780728405,
+          "n_tokens_sampled": 25343
+        },
+        "N": {
+          "ws_target_rate": 0.03027432555319794,
+          "n_target_positions": 26392,
+          "mean_chars_per_token": 4.488848547717843,
+          "n_tokens_sampled": 26992
+        },
+        "delta_ws_target_rate": 0.064217,
+        "delta_chars_per_token": 0.829219,
+        "model": "NousResearch/Hermes-3-Llama-3.1-8B",
+        "tokenizer_family": "Llama"
+      }
+    }
+  }
+}

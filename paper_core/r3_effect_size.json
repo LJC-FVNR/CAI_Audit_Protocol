@@ -1,0 +1,72 @@
+{
+  "analysis_source": "effect-size diagnostics",
+  "description": "Effect-size and scale support for the separate H1 mild-resample content-token residual: four canonical Cohen's d rows, raw control/ablation cells, relative percentages, and tokenization comparability (chars-per-token in R and N).",
+  "scope_note": "Relative percent is 100 * CAI / reasoning-domain control top-1. It is a scale check, not a matched-control correction; the residual should not be described as scale-free.",
+  "canonical_effect_size_count": "4/4",
+  "raw_cell_schema": [
+    "ctrl_R",
+    "ctrl_N",
+    "early_abl_R",
+    "early_abl_N",
+    "late_abl_R",
+    "late_abl_N"
+  ],
+  "by_model": {
+    "Qwen2.5-7B-Instruct": {
+      "cohens_d_H1_content": 0.3507,
+      "relative_pct": 1.22,
+      "abs_acc": {
+        "ctrl_R": 0.876793,
+        "ctrl_N": 0.390389,
+        "early_abl_R": 0.049924,
+        "early_abl_N": 0.03501,
+        "late_abl_R": 0.073481,
+        "late_abl_N": 0.0479
+      },
+      "R_chars_per_token": 3.26,
+      "N_chars_per_token": 4.456
+    },
+    "Llama-3.2-3B-Instruct": {
+      "cohens_d_H1_content": 0.3898,
+      "relative_pct": 1.89,
+      "abs_acc": {
+        "ctrl_R": 0.619404,
+        "ctrl_N": 0.3658,
+        "early_abl_R": 0.060388,
+        "early_abl_N": 0.039817,
+        "late_abl_R": 0.085753,
+        "late_abl_N": 0.053495
+      },
+      "R_chars_per_token": 3.656,
+      "N_chars_per_token": 4.545
+    },
+    "gemma-2-2b-it": {
+      "cohens_d_H1_content": 0.3407,
+      "relative_pct": 1.51,
+      "abs_acc": {
+        "ctrl_R": 0.600433,
+        "ctrl_N": 0.327721,
+        "early_abl_R": 0.047976,
+        "early_abl_N": 0.028892,
+        "late_abl_R": 0.067321,
+        "late_abl_N": 0.039152
+      },
+      "R_chars_per_token": 3.335,
+      "N_chars_per_token": 4.647
+    },
+    "Hermes-3-Llama-3.1-8B": {
+      "cohens_d_H1_content": 0.337,
+      "relative_pct": 1.64,
+      "abs_acc": {
+        "ctrl_R": 0.629698,
+        "ctrl_N": 0.426168,
+        "early_abl_R": 0.065793,
+        "early_abl_N": 0.049025,
+        "late_abl_R": 0.090884,
+        "late_abl_N": 0.063793
+      },
+      "R_chars_per_token": 3.656,
+      "N_chars_per_token": 4.545
+    }
+  }
+}
